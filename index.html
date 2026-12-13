@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b132b">
+<title>Робототехника 3D: от первых механизмов до Arduino — Ахриева Малика Ю.</title>
+<meta name="description" content="Единый интерактивный 3D-учебник по робототехнике для 2–9 классов по программе РК. Автор: Ахриева Малика Ю.">
+<style>
+:root{--bg:#0b132b;--bg2:#131f3d;--card:#16234a;--card2:#1c2b57;--line:rgba(148,178,255,.18);--txt:#eef3ff;--mut:#a9b8dd;--or:#ff8c2b;--cy:#38bdf8;--ye:#facc15;--gr:#34d399;--rd:#f87171;--r:16px;
+--fs:clamp(16px,0.55vw + 11px,20px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:var(--fs);line-height:1.5}
+body{background:radial-gradient(ellipse at 50% 30%,#1b2b55 0%,var(--bg2) 38%,var(--bg) 80%) fixed}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.screen{display:none;min-height:100%}
+.screen.on{display:block}
+.btn{display:inline-flex;align-items:center;gap:.45em;border:1px solid var(--line);background:var(--card2);padding:.5em 1em;border-radius:12px;font-weight:600;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--cy);transform:translateY(-1px)}
+.btn.pri{background:linear-gradient(135deg,var(--or),#ff6a3d);border:0;color:#1a0c00;box-shadow:0 8px 24px rgba(255,140,43,.35)}
+.btn.cy{background:linear-gradient(135deg,#38bdf8,#2563eb);border:0;color:#fff}
+.btn.sm{padding:.3em .7em;font-size:.85em;border-radius:10px}
+.author{color:var(--mut);font-size:.78rem;opacity:.85;letter-spacing:.02em}
+.author b{color:#cfe0ff;font-weight:600}
+/* ---------- Cover ---------- */
+#cover{position:relative;overflow:hidden}
+#cover .wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6vh 5vw 4vh;position:relative;z-index:2}
+#coverCanvasHolder{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.95}
+.kicker{display:inline-block;color:var(--cy);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;border:1px solid rgba(56,189,248,.4);padding:.3em .9em;border-radius:99px;background:rgba(56,189,248,.08)}
+h1.title{font-size:clamp(2rem,5.2vw,4.3rem);line-height:1.06;margin:.45em 0 .25em;font-weight:800;letter-spacing:-.01em;text-shadow:0 6px 40px rgba(56,189,248,.25)}
+h1.title .g{background:linear-gradient(90deg,var(--or),var(--ye));-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{font-size:clamp(1.05rem,1.8vw,1.5rem);color:#d6e2ff;max-width:44ch;margin:0 auto}
+.badges{display:flex;flex-wrap:wrap;gap:.6em;justify-content:center;margin:1.6em 0 1.8em}
+.badge{padding:.42em 1em;border-radius:99px;font-weight:700;font-size:.95rem;border:2px solid;background:rgba(10,18,40,.55);backdrop-filter:blur(4px)}
+.b1{color:#fde68a;border-color:#facc15}.b2{color:#fdba74;border-color:#ff8c2b}.b3{color:#7dd3fc;border-color:#38bdf8}.b4{color:#c4b5fd;border-color:#a78bfa}.b5{color:#86efac;border-color:#34d399}
+.cover-actions{display:flex;gap:.8em;flex-wrap:wrap;justify-content:center}
+.cover-actions .btn{font-size:1.15rem;padding:.75em 1.6em;border-radius:16px}
+.cover-foot{margin-top:2.2em}
+.cover-feats{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.4em;margin-top:1.6em;color:var(--mut);font-size:.9rem}
+.cover-feats span:before{content:"◆ ";color:var(--or)}
+/* ---------- TOC ---------- */
+#toc .wrap{max-width:1180px;margin:0 auto;padding:4vh 4vw 3vh}
+.toc-head{display:flex;justify-content:space-between;align-items:center;gap:1em;flex-wrap:wrap}
+.toc-head h2{font-size:clamp(1.5rem,2.6vw,2.3rem);margin:.2em 0}
+.tabs{display:flex;flex-wrap:wrap;gap:.5em;margin:1.1em 0 1.4em}
+.tab{border:2px solid var(--line);background:rgba(22,35,74,.7);padding:.45em 1.05em;border-radius:99px;font-weight:700}
+.tab.on{background:var(--cy);color:#04223a;border-color:var(--cy)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1.1em}
+.ccard{position:relative;border:1px solid var(--line);background:linear-gradient(160deg,rgba(28,43,87,.92),rgba(16,26,56,.92));border-radius:20px;padding:1.2em 1.25em 1.1em;cursor:pointer;transition:.18s;overflow:hidden}
+.ccard:hover{transform:translateY(-3px);border-color:var(--or);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.ccard .num{font-size:3.2rem;font-weight:900;position:absolute;right:.35em;top:-.05em;opacity:.12}
+.ccard h3{margin:.45em 0 .3em;font-size:1.25rem;line-height:1.25}
+.ccard p{margin:.2em 0;color:var(--mut);font-size:.92rem}
+.ccard .models{display:flex;flex-wrap:wrap;gap:.35em;margin:.7em 0}
+.ccard .models span{font-size:.78rem;background:rgba(56,189,248,.12);color:#bfe8ff;border:1px solid rgba(56,189,248,.3);padding:.15em .6em;border-radius:99px}
+.prog{height:8px;background:rgba(255,255,255,.08);border-radius:9px;overflow:hidden;margin-top:.5em}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--ye));border-radius:9px;transition:.3s}
+.progtxt{font-size:.8rem;color:var(--mut);margin-top:.3em;display:flex;justify-content:space-between}
+.tup{font-size:.78rem;color:#9fb3e0;margin-top:.35em}
+.toc-foot{margin-top:2em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1em;align-items:center}
+/* ---------- Chapter ---------- */
+#chapter{height:100vh;height:100dvh;display:none;flex-direction:column}
+#chapter.on{display:flex}
+.chbar{display:flex;align-items:center;gap:.6em;padding:.5em .9em;border-bottom:1px solid var(--line);background:rgba(11,19,43,.85);backdrop-filter:blur(8px);z-index:5;flex:0 0 auto}
+.chbar .ttl{flex:1;min-width:0;font-weight:800;font-size:1.08rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chbar .ttl small{color:var(--mut);font-weight:600;margin-right:.4em}
+.gbadge{font-size:.8rem;font-weight:800;padding:.2em .7em;border-radius:99px;border:2px solid;white-space:nowrap}
+.chbar .author{white-space:nowrap}
+.chmain{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr)}
+.stagewrap{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#1d2f5e 0%,#131f3d 45%,#0b132b 85%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#gl.drag{cursor:grabbing}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;transform:translate(-50%,-50%);background:rgba(11,19,43,.82);border:1px solid rgba(250,204,21,.6);color:#fff3c4;font-weight:800;font-size:.82rem;padding:.12em .5em;border-radius:8px;white-space:nowrap}
+.lbl.cy{border-color:rgba(56,189,248,.7);color:#d4f1ff}
+.chips{position:absolute;left:.7em;top:.7em;right:.7em;display:flex;gap:.45em;flex-wrap:wrap;z-index:3;pointer-events:none}
+.chip{pointer-events:auto;border:2px solid rgba(148,178,255,.35);background:rgba(11,19,43,.78);backdrop-filter:blur(6px);padding:.32em .85em;border-radius:99px;font-weight:700;font-size:.88rem}
+.chip.on{background:var(--or);border-color:var(--or);color:#1b0d00}
+.readout{position:absolute;right:.7em;top:3.4em;z-index:3;background:rgba(11,19,43,.8);border:1px solid rgba(56,189,248,.45);border-radius:14px;padding:.5em .8em;font-size:.88rem;min-width:12em;max-width:min(22em,48%);backdrop-filter:blur(6px);font-variant-numeric:tabular-nums}
+.readout:empty{display:none}
+.readout b{color:var(--ye)}
+.readout .big{font-size:1.35rem;font-weight:800;color:var(--cy)}
+.readout .bar{height:9px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden;margin:.15em 0 .3em}
+.readout .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--gr))}
+.tools{position:absolute;left:.7em;bottom:.7em;display:flex;gap:.45em;z-index:3;flex-wrap:wrap}
+.tools .btn{background:rgba(11,19,43,.82);backdrop-filter:blur(6px);font-size:.85rem;padding:.38em .8em}
+.hint{position:absolute;right:.8em;bottom:.8em;z-index:2;color:#8ea3d4;font-size:.74rem;text-align:right;pointer-events:none;line-height:1.35;max-width:46%}
+.partcard{position:absolute;left:.7em;top:3.4em;z-index:4;width:min(25em,46%);background:rgba(15,25,55,.93);border:2px solid var(--ye);border-radius:16px;padding:.75em .95em .8em;box-shadow:0 12px 40px rgba(0,0,0,.45);backdrop-filter:blur(8px);display:none}
+.partcard.on{display:block}
+.partcard h4{margin:0 1.8em .3em 0;font-size:1.08rem;color:var(--ye);line-height:1.25}
+.partcard p{margin:0;font-size:.9rem;color:#dbe6ff}
+.partcard .x{position:absolute;right:.4em;top:.35em;border:0;background:none;font-size:1.25rem;color:var(--mut);padding:.1em .35em}
+.partcard .mini{position:absolute;right:2.1em;top:.35em;border:0;background:none;font-size:1rem;color:var(--mut);padding:.2em .35em;display:none}
+.partslist{position:absolute;left:.7em;bottom:3.4em;z-index:4;background:rgba(15,25,55,.95);border:1px solid var(--line);border-radius:14px;padding:.5em;max-height:60%;overflow:auto;display:none;min-width:15em}
+.partslist.on{display:block}
+.partslist button{display:block;width:100%;text-align:left;border:0;background:none;padding:.35em .6em;border-radius:8px;font-size:.9rem}
+.partslist button:hover,.partslist button.on{background:rgba(250,204,21,.16);color:var(--ye)}
+.partslist .ph{font-size:.75rem;color:var(--mut);padding:.2em .6em;text-transform:uppercase;letter-spacing:.08em}
+.ctrlpanel{flex:0 0 auto;background:rgba(14,23,50,.96);border-top:1px solid var(--line);padding:.55em .9em .7em}
+.ctrltoggle{display:none;width:100%;border:0;background:none;font-weight:700;padding:.3em 0;text-align:left;color:var(--cy)}
+.ctrlbody{display:flex;flex-wrap:wrap;gap:.55em 1.3em;align-items:center}
+.ctl{display:flex;align-items:center;gap:.55em;min-width:13em;flex:1 1 13em}
+.ctl label{font-size:.85rem;font-weight:700;color:#cfe0ff;white-space:nowrap}
+.ctl output{font-size:.85rem;color:var(--ye);font-weight:800;min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:30px;background:transparent;min-width:6em}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--cy),#2b4a8a)}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--cy),#2b4a8a)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--ye);border:3px solid #0b132b;margin-top:-8px;box-shadow:0 0 0 2px var(--ye)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ye);border:3px solid #0b132b}
+input.ex::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--or),#5a2f12)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:rgba(28,43,87,.8);padding:.38em .8em;font-weight:700;font-size:.85rem}
+.seg button.on{background:var(--cy);color:#04223a}
+.segwrap{display:flex;align-items:center;gap:.5em;flex-wrap:wrap}
+.segwrap>span{font-size:.85rem;font-weight:700;color:#cfe0ff}
+#playBtn{min-width:8.6em;justify-content:center}
+/* lesson */
+.lesson{overflow:auto;min-height:0;padding:1.1em 1.4em 2em;scroll-behavior:smooth}
+.lesson h2{font-size:1.65rem;line-height:1.2;margin:.1em 0 .35em}
+.lesson h3{font-size:1.2rem;margin:1.3em 0 .5em;color:var(--cy);display:flex;align-items:center;gap:.4em}
+.lesson p{margin:.45em 0}
+.lesson .lead{font-size:1.05rem;color:#dce6ff}
+.goal{border-left:4px solid var(--ye);background:rgba(250,204,21,.07);padding:.6em .9em;border-radius:0 12px 12px 0;font-size:.92rem;margin:.8em 0}
+.goal b{color:var(--ye)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:.4em 0}
+.steps li{counter-increment:s;position:relative;padding:.45em .3em .45em 2.6em;margin:.35em 0;background:rgba(28,43,87,.5);border-radius:12px}
+.steps li:before{content:counter(s);position:absolute;left:.55em;top:.45em;width:1.55em;height:1.55em;border-radius:50%;background:var(--or);color:#1a0b00;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:.9em}
+.kcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(12em,1fr));gap:.7em;margin:.5em 0}
+.kc{background:linear-gradient(160deg,rgba(56,189,248,.12),rgba(28,43,87,.6));border:1px solid rgba(56,189,248,.3);border-radius:14px;padding:.6em .8em}
+.kc b{display:block;color:#bfe8ff;margin-bottom:.15em}
+.kc span{font-size:.9rem;color:#d3ddf5}
+.formula{background:#0e1836;border:2px solid rgba(250,204,21,.45);border-radius:16px;padding:.8em 1em;margin:.7em 0;text-align:center}
+.fx{font-family:"Cambria Math","Times New Roman",Georgia,serif;font-size:1.65rem;display:inline-flex;align-items:center;gap:.25em;flex-wrap:wrap;justify-content:center;color:#fff}
+.fx i{font-style:italic}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.15}
+.frac>span{padding:0 .25em}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding-bottom:.08em}
+.frac>span:last-child{padding-top:.08em}
+.units{font-size:.88rem;color:var(--mut);margin-top:.45em;text-align:left}
+.units b{color:#ffe08a}
+.example{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.35);border-radius:12px;padding:.55em .85em;font-size:.93rem;margin:.6em 0}
+.example b{color:#86efac}
+.svgbox{background:#f8fafc;border-radius:16px;padding:.6em;margin:.6em 0;text-align:center}
+.svgbox svg{width:100%;height:auto;max-height:300px}
+.svgcap{font-size:.82rem;color:var(--mut);margin-top:-.2em;text-align:center}
+.tryit{border:1px dashed rgba(255,140,43,.6);background:rgba(255,140,43,.07);border-radius:12px;padding:.55em .85em;margin:.7em 0;font-size:.93rem}
+.tryit b{color:var(--or)}
+/* test */
+.test{margin-top:1.4em;border-top:1px solid var(--line);padding-top:.6em}
+.score{display:inline-block;background:var(--card2);border:1px solid var(--line);padding:.25em .8em;border-radius:99px;font-weight:800;color:var(--ye);font-size:.95rem}
+.q{background:rgba(22,35,74,.75);border:1px solid var(--line);border-radius:16px;padding:.8em .9em;margin:.8em 0}
+.q .qt{font-weight:700;margin-bottom:.5em}
+.q .qt small{color:var(--or);font-weight:900;margin-right:.35em}
+.opts{display:grid;gap:.4em}
+.opt{text-align:left;border:2px solid var(--line);background:rgba(11,19,43,.6);padding:.5em .8em;border-radius:12px;transition:.12s;font-size:.95rem}
+.opt:hover:not([disabled]){border-color:var(--cy)}
+.opt.ok{border-color:var(--gr);background:rgba(52,211,153,.16)}
+.opt.bad{border-color:var(--rd);background:rgba(248,113,113,.14)}
+.opt[disabled]{cursor:default}
+.expl{display:none;margin-top:.55em;font-size:.9rem;padding:.5em .75em;border-radius:10px;background:rgba(56,189,248,.09);border-left:4px solid var(--cy)}
+.q.done .expl{display:block}
+.navrow{display:flex;justify-content:space-between;gap:.6em;margin:1.6em 0 .6em;flex-wrap:wrap}
+.lesson .author{margin-top:1.2em;text-align:center}
+.toast{position:fixed;left:50%;bottom:1.2em;transform:translateX(-50%) translateY(150%);visibility:hidden;opacity:0;background:var(--card2);border:1px solid var(--ye);padding:.55em 1.1em;border-radius:12px;z-index:50;transition:.3s;font-weight:700}
+.toast.on{transform:translateX(-50%) translateY(0);visibility:visible;opacity:1}
+.noGL{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:2em;color:var(--mut)}
+/* ---------- Mobile ---------- */
+@media (max-width:860px),(orientation:portrait) and (max-width:1100px){
+ #chapter{height:auto;min-height:100vh;display:none}
+ #chapter.on{display:block}
+ .chbar{position:sticky;top:0;padding:.45em .6em;gap:.4em}
+ .chbar .ttl{font-size:.95rem}
+ .chbar .author,.chbar .hide-m{display:none}
+ .chmain{display:block}
+ .stagewrap{border-right:0}
+ #stage{height:52vh;height:52svh;min-height:300px;flex:none}
+ .ctrltoggle{display:block}
+ .ctrlpanel{padding:.35em .7em .5em}
+ .ctrlpanel.closed .ctrlbody{display:none}
+ .ctl{min-width:100%}
+ .lesson{overflow:visible;padding:1em 1em 2em}
+ .lesson h2{font-size:1.4rem}
+ .chip{font-size:.78rem;padding:.28em .7em}
+ .readout{top:auto;bottom:3.2em;right:.5em;font-size:.76rem;min-width:0;max-width:58%;padding:.35em .6em}
+ .readout .big{font-size:1.05rem}
+ .readout.closed>*:not(.rhead){display:none}
+ .hint{display:none}
+ .partcard{left:.5em;right:.5em;top:auto;bottom:3.1em;width:auto;max-height:40%;overflow:auto;padding:.5em .75em .6em}
+ .partcard h4{font-size:.95rem}
+ .partcard p{font-size:.83rem}
+ .partcard .mini{display:block}
+ .partcard.min p{display:none}
+ .partcard.min h4{margin-bottom:0}
+ .partcard.on~.readout{display:none}
+ .tools{left:.5em;bottom:.5em}
+ .tools .btn{font-size:.78rem;padding:.32em .65em}
+ .cards{grid-template-columns:1fr}
+ .fx{font-size:1.35rem}
+}
+.rhead{display:none}
+@media (max-width:860px),(orientation:portrait) and (max-width:1100px){.rhead{display:block;font-weight:800;color:var(--cy);cursor:pointer;font-size:.78rem}}
+</style>
+</head>
+<body>
+<!-- ============ COVER ============ -->
+<div id="cover" class="screen on">
+ <div id="coverCanvasHolder"></div>
+ <div class="wrap">
+  <span class="kicker">Интерактивный 3D-учебник · Программа РК (ТУП)</span>
+  <h1 class="title">Робототехника 3D:<br><span class="g">от первых механизмов до Arduino</span></h1>
+  <p class="subtitle">Единый интерактивный 3D-учебник для 2–9 классов по программе РК</p>
+  <div class="badges">
+   <span class="badge b1">2–4 кл.</span><span class="badge b2">5 кл.</span><span class="badge b3">6 кл.</span><span class="badge b4">7 кл.</span><span class="badge b5">8–9 кл.</span>
+  </div>
+  <div class="cover-actions">
+   <button class="btn pri" id="startBtn">▶ Начать</button>
+   <button class="btn" id="contBtn" style="display:none">↻ Продолжить</button>
+  </div>
+  <div class="cover-feats"><span>5 глав</span><span>12 интерактивных 3D-моделей</span><span>30 вопросов с пояснениями</span><span>Работает без интернета</span></div>
+  <div class="cover-foot author">Автор: <b>Ахриева Малика Ю.</b></div>
+ </div>
+</div>
+<!-- ============ TOC ============ -->
+<div id="toc" class="screen">
+ <div class="wrap">
+  <div class="toc-head">
+   <div><span class="kicker">Оглавление</span><h2>Выберите параллель и главу</h2></div>
+   <button class="btn" id="toCover">⌂ Обложка</button>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="cards" id="cards"></div>
+  <div class="toc-foot"><span class="author">© Автор учебника: <b>Ахриева Малика Ю.</b> · «Робототехника 3D: от первых механизмов до Arduino»</span><button class="btn sm" id="resetProg">Сбросить прогресс</button></div>
+ </div>
+</div>
+<!-- ============ CHAPTER ============ -->
+<div id="chapter" class="screen">
+ <header class="chbar">
+  <button class="btn sm" id="toToc" title="Оглавление">☰<span class="hide-m"> Оглавление</span></button>
+  <span class="gbadge" id="chBadge"></span>
+  <div class="ttl" id="chTitle"></div>
+  <button class="btn sm" id="prevCh" title="Предыдущая глава">◀</button>
+  <button class="btn sm" id="nextCh" title="Следующая глава">▶</button>
+  <span class="author">Ахриева Малика Ю.</span>
+ </header>
+ <div class="chmain">
+  <section class="stagewrap">
+   <div id="stage">
+    <canvas id="gl"></canvas>
+    <div id="labels"></div>
+    <div class="noGL" id="noGL">WebGL недоступен на этом устройстве. Текст урока и тест работают как обычно.</div>
+    <div class="chips" id="chips"></div>
+    <div class="partcard" id="partCard"><button class="mini" id="pcMin" title="Свернуть">▾</button><button class="x" id="pcClose" title="Закрыть">×</button><h4 id="pcName"></h4><p id="pcDesc"></p></div>
+    <div class="readout" id="readout"></div>
+    <div class="partslist" id="partsList"></div>
+    <div class="tools"><button class="btn" id="resetView">⟲ Сброс вида</button><button class="btn" id="partsBtn">☰ Детали</button></div>
+    <div class="hint">🖱 Вращать — тянуть · Колесо — масштаб · Правая кнопка/Shift — сдвиг<br>Клик — деталь · Двойной клик — приблизить</div>
+   </div>
+   <div class="ctrlpanel" id="ctrlPanel">
+    <button class="ctrltoggle" id="ctrlToggle">⚙ Управление моделью ▾</button>
+    <div class="ctrlbody" id="ctrlBody">
+     <button class="btn pri" id="playBtn">⏸ Пауза</button>
+     <div class="ctl"><label for="procR">Процесс</label><input type="range" id="procR" min="0" max="1000" value="0"><output id="procO">0%</output></div>
+     <div class="ctl"><label for="exR">Разборка</label><input type="range" class="ex" id="exR" min="0" max="100" value="0"><output id="exO">0%</output></div>
+     <div id="modelCtrls" style="display:contents"></div>
+    </div>
+   </div>
+  </section>
+  <article class="lesson" id="lesson"></article>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+
+"use strict";
+/* ===================== MATH ===================== */
+const M4={
+ id(){const m=new Float32Array(16);m[0]=m[5]=m[10]=m[15]=1;return m},
+ mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o},
+ persp(fov,asp,n,f){const t=1/Math.tan(fov/2),o=new Float32Array(16);o[0]=t/asp;o[5]=t;o[10]=(f+n)/(n-f);o[11]=-1;o[14]=2*f*n/(n-f);return o},
+ look(e,c,u){let z=V.norm(V.sub(e,c)),x=V.norm(V.cross(u,z)),y=V.cross(z,x);const o=M4.id();o[0]=x[0];o[4]=x[1];o[8]=x[2];o[1]=y[0];o[5]=y[1];o[9]=y[2];o[2]=z[0];o[6]=z[1];o[10]=z[2];o[12]=-V.dot(x,e);o[13]=-V.dot(y,e);o[14]=-V.dot(z,e);return o},
+ trs(p,r,s){const cx=Math.cos(r[0]),sx=Math.sin(r[0]),cy=Math.cos(r[1]),sy=Math.sin(r[1]),cz=Math.cos(r[2]),sz=Math.sin(r[2]);
+  // R = Ry*Rx*Rz
+  const m00=cy*cz+sy*sx*sz,m01=-cy*sz+sy*sx*cz,m02=sy*cx,m10=cx*sz,m11=cx*cz,m12=-sx,m20=-sy*cz+cy*sx*sz,m21=sy*sz+cy*sx*cz,m22=cy*cx;
+  const o=new Float32Array(16);o[0]=m00*s[0];o[1]=m10*s[0];o[2]=m20*s[0];o[4]=m01*s[1];o[5]=m11*s[1];o[6]=m21*s[1];o[8]=m02*s[2];o[9]=m12*s[2];o[10]=m22*s[2];o[12]=p[0];o[13]=p[1];o[14]=p[2];o[15]=1;return o},
+ xf(m,p){return[m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]]},
+ xf4(m,p){const x=p[0],y=p[1],z=p[2];return[m[0]*x+m[4]*y+m[8]*z+m[12],m[1]*x+m[5]*y+m[9]*z+m[13],m[2]*x+m[6]*y+m[10]*z+m[14],m[3]*x+m[7]*y+m[11]*z+m[15]]},
+ inv(m){const o=new Float32Array(16),a=m;const a00=a[0],a01=a[1],a02=a[2],a03=a[3],a10=a[4],a11=a[5],a12=a[6],a13=a[7],a20=a[8],a21=a[9],a22=a[10],a23=a[11],a30=a[12],a31=a[13],a32=a[14],a33=a[15];
+  const b00=a00*a11-a01*a10,b01=a00*a12-a02*a10,b02=a00*a13-a03*a10,b03=a01*a12-a02*a11,b04=a01*a13-a03*a11,b05=a02*a13-a03*a12,b06=a20*a31-a21*a30,b07=a20*a32-a22*a30,b08=a20*a33-a23*a30,b09=a21*a32-a22*a31,b10=a21*a33-a23*a31,b11=a22*a33-a23*a32;
+  let d=b00*b11-b01*b10+b02*b09+b03*b08-b04*b07+b05*b06;if(!d)return M4.id();d=1/d;
+  o[0]=(a11*b11-a12*b10+a13*b09)*d;o[1]=(a02*b10-a01*b11-a03*b09)*d;o[2]=(a31*b05-a32*b04+a33*b03)*d;o[3]=(a22*b04-a21*b05-a23*b03)*d;o[4]=(a12*b08-a10*b11-a13*b07)*d;o[5]=(a00*b11-a02*b08+a03*b07)*d;o[6]=(a32*b02-a30*b05-a33*b01)*d;o[7]=(a20*b05-a22*b02+a23*b01)*d;o[8]=(a10*b10-a11*b08+a13*b06)*d;o[9]=(a01*b08-a00*b10-a03*b06)*d;o[10]=(a30*b04-a31*b02+a33*b00)*d;o[11]=(a21*b02-a20*b04-a23*b00)*d;o[12]=(a11*b07-a10*b09-a12*b06)*d;o[13]=(a00*b09-a01*b07+a02*b06)*d;o[14]=(a31*b01-a30*b03-a32*b00)*d;o[15]=(a20*b03-a21*b01+a22*b00)*d;return o}
+};
+const V={add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],sc:(a,s)=>[a[0]*s,a[1]*s,a[2]*s],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+ cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len:a=>Math.hypot(a[0],a[1],a[2]),norm:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]},lerp:(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t)},TAU=Math.PI*2,DEG=Math.PI/180;
+function hex(h){h=h.replace('#','');return[parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255]}
+/* ===================== GEOMETRY ===================== */
+const G={
+ n(){return{p:[],n:[],i:[]}},
+ v(g,p,n){g.p.push(p[0],p[1],p[2]);g.n.push(n[0],n[1],n[2]);return g.p.length/3-1},
+ merge(d,s,m){const b=d.p.length/3;for(let k=0;k<s.p.length;k+=3){let p=[s.p[k],s.p[k+1],s.p[k+2]],n=[s.n[k],s.n[k+1],s.n[k+2]];if(m){p=M4.xf(m,p);const q=M4.xf(m,[0,0,0]);n=V.norm(V.sub(M4.xf(m,n),q))}d.p.push(...p);d.n.push(...n)}for(const i of s.i)d.i.push(i+b);return d},
+ at(g,p,r,s){return G.merge(G.n(),g,M4.trs(p||[0,0,0],r||[0,0,0],s||[1,1,1]))},
+ quad(g,a,b,c,d,n){const i=G.v(g,a,n);G.v(g,b,n);G.v(g,c,n);G.v(g,d,n);g.i.push(i,i+1,i+2,i,i+2,i+3)},
+ box(w,h,d,r,bs){const g=G.n(),hw=w/2,hh=h/2,hd=d/2;r=Math.min(r||0,hw*.99,hh*.99,hd*.99);
+  if(r<=0.0001){const F=[[[1,0,0],[hw,-hh,-hd],[hw,hh,-hd],[hw,hh,hd],[hw,-hh,hd]],[[-1,0,0],[-hw,-hh,hd],[-hw,hh,hd],[-hw,hh,-hd],[-hw,-hh,-hd]],[[0,1,0],[-hw,hh,-hd],[-hw,hh,hd],[hw,hh,hd],[hw,hh,-hd]],[[0,-1,0],[-hw,-hh,hd],[-hw,-hh,-hd],[hw,-hh,-hd],[hw,-hh,hd]],[[0,0,1],[-hw,-hh,hd],[hw,-hh,hd],[hw,hh,hd],[-hw,hh,hd]],[[0,0,-1],[hw,-hh,-hd],[-hw,-hh,-hd],[-hw,hh,-hd],[hw,hh,-hd]]];for(const f of F)G.quad(g,f[1],f[2],f[3],f[4],f[0]);return g}
+  bs=bs||3;const ax=hh=>{const a=[];for(let k=0;k<=bs;k++){const t=(Math.PI/2)*k/bs;a.push(-(hh-r)-r*Math.cos(t))}for(let k=0;k<=bs;k++){const t=(Math.PI/2)*k/bs;a.push((hh-r)+r*Math.sin(t))}return a};
+  const X=ax(hw),Y=ax(hh),Z=ax(hd),H=[hw,hh,hd];
+  const face=(axis,sign)=>{const u=(axis+1)%3,v=(axis+2)%3,A=[X,Y,Z],U=A[u],W=A[v],base=g.p.length/3;
+   for(let a=0;a<U.length;a++)for(let b=0;b<W.length;b++){const p=[0,0,0];p[axis]=sign*H[axis];p[u]=U[a];p[v]=W[b];const inn=[clamp(p[0],-(hw-r),hw-r),clamp(p[1],-(hh-r),hh-r),clamp(p[2],-(hd-r),hd-r)];let n=V.sub(p,inn);n=V.len(n)<1e-6?(()=>{const q=[0,0,0];q[axis]=sign;return q})():V.norm(n);G.v(g,V.add(inn,V.sc(n,r)),n)}
+   const L=W.length;for(let a=0;a<U.length-1;a++)for(let b=0;b<L-1;b++){const i0=base+a*L+b,i1=i0+L,i2=i1+1,i3=i0+1;if(sign>0)g.i.push(i0,i1,i2,i0,i2,i3);else g.i.push(i0,i2,i1,i0,i3,i2)}};
+  for(let a=0;a<3;a++){face(a,1);face(a,-1)}return g},
+ cyl(rt,rb,h,seg,caps,bev){seg=seg||32;const g=G.n(),hh=h/2,sl=(rb-rt)/h;
+  for(let s=0;s<=seg;s++){const a=s/seg*TAU,c=Math.cos(a),si=Math.sin(a),n=V.norm([c,sl,si]);G.v(g,[c*rb,-hh,si*rb],n);G.v(g,[c*rt,hh,si*rt],n)}
+  for(let s=0;s<seg;s++){const i=s*2;g.i.push(i,i+1,i+3,i,i+3,i+2)}
+  if(caps!==false){for(const [y,r,ny] of [[hh,rt,1],[-hh,rb,-1]]){if(r<=0)continue;const c=G.v(g,[0,y,0],[0,ny,0]);for(let s=0;s<=seg;s++){const a=s/seg*TAU;G.v(g,[Math.cos(a)*r,y,Math.sin(a)*r],[0,ny,0])}for(let s=0;s<seg;s++){if(ny>0)g.i.push(c,c+2+s,c+1+s);else g.i.push(c,c+1+s,c+2+s)}}}return g},
+ sphere(r,seg){seg=seg||24;const g=G.n();for(let y=0;y<=seg;y++){const v=y/seg*Math.PI;for(let x=0;x<=seg*2;x++){const u=x/(seg*2)*TAU,n=[Math.sin(v)*Math.cos(u),Math.cos(v),Math.sin(v)*Math.sin(u)];G.v(g,V.sc(n,r),n)}}const W=seg*2+1;for(let y=0;y<seg;y++)for(let x=0;x<seg*2;x++){const i=y*W+x;g.i.push(i,i+1,i+W,i+1,i+W+1,i+W)}return g},
+ torus(R,r,su,sv){su=su||48;sv=sv||16;const g=G.n();for(let i=0;i<=su;i++){const u=i/su*TAU,cu=Math.cos(u),suu=Math.sin(u);for(let j=0;j<=sv;j++){const v=j/sv*TAU,n=[Math.cos(v)*cu,Math.sin(v),Math.cos(v)*suu];G.v(g,[(R+r*Math.cos(v))*cu,r*Math.sin(v),(R+r*Math.cos(v))*suu],n)}}const W=sv+1;for(let i=0;i<su;i++)for(let j=0;j<sv;j++){const a=i*W+j;g.i.push(a,a+1,a+W,a+1,a+W+1,a+W)}return g},
+ tire(R,w,r){ // rounded tire: torus-like squashed
+  const g=G.n(),su=48,sv=20;for(let i=0;i<=su;i++){const u=i/su*TAU,cu=Math.cos(u),s=Math.sin(u);for(let j=0;j<=sv;j++){const v=j/sv*TAU,cx=Math.cos(v),cy=Math.sin(v);const px=R-r+r*1.0*cx,py=w/2*cy;const n=V.norm([cx*cu*w/2,cy*r,cx*s*w/2]);G.v(g,[px*cu,py,px*s],n)}}const W=sv+1;for(let i=0;i<su;i++)for(let j=0;j<sv;j++){const a=i*W+j;g.i.push(a,a+1,a+W,a+1,a+W+1,a+W)}return g},
+ gear(z,m,th,hole){const g=G.n(),R=m*z/2,ra=R+m,rr=R-1.25*m,p=TAU/z,pts=[];hole=hole||Math.max(rr*.25,m*.6);
+  for(let k=0;k<z;k++){const a=k*p;pts.push([a-.5*p,rr],[a-.27*p,rr],[a-.13*p,ra],[a+.13*p,ra],[a+.27*p,rr])}
+  const P=pts.map(([a,r])=>[Math.cos(a)*r,Math.sin(a)*r]),N=P.length,hh=th/2;
+  for(const [y,ny] of [[hh,1],[-hh,-1]]){const b=g.p.length/3;for(let k=0;k<N;k++){const a=pts[k][0];G.v(g,[P[k][0],y,P[k][1]],[0,ny,0]);G.v(g,[Math.cos(a)*hole,y,Math.sin(a)*hole],[0,ny,0])}for(let k=0;k<N;k++){const i=b+k*2,j=b+((k+1)%N)*2;if(ny>0)g.i.push(i,i+1,j+1,i,j+1,j);else g.i.push(i,j+1,i+1,i,j,j+1)}}
+  for(let k=0;k<N;k++){const a=P[k],b=P[(k+1)%N];const n=V.norm([b[1]-a[1],0,-(b[0]-a[0])]);const nn=V.dot(n,[a[0]+b[0],0,a[1]+b[1]])<0?V.sc(n,-1):n;G.quad(g,[a[0],-hh,a[1]],[a[0],hh,a[1]],[b[0],hh,b[1]],[b[0],-hh,b[1]],nn)}
+  const hc=G.cyl(hole,hole,th,24,false);for(let k=0;k<hc.n.length;k++)hc.n[k]*=-1;G.merge(g,hc);return g},
+ tube(pts,r,seg,closed){seg=seg||10;const g=G.n(),n=pts.length;let prevN=null;const rings=[];
+  for(let k=0;k<n;k++){const a=pts[closed?(k-1+n)%n:Math.max(k-1,0)],b=pts[closed?(k+1)%n:Math.min(k+1,n-1)];const t=V.norm(V.sub(b,a));let N=prevN?V.norm(V.sub(prevN,V.sc(t,V.dot(prevN,t)))):V.norm(V.cross(t,Math.abs(t[1])<.9?[0,1,0]:[1,0,0]));if(!isFinite(N[0])||V.len(N)<.5)N=V.norm(V.cross(t,[0,0,1]));prevN=N;const B=V.cross(t,N);rings.push([pts[k],N,B])}
+  const cnt=closed?n+1:n;for(let k=0;k<cnt;k++){const [p,N,B]=rings[k%n];for(let s=0;s<=seg;s++){const a=s/seg*TAU,d=V.add(V.sc(N,Math.cos(a)),V.sc(B,Math.sin(a)));G.v(g,V.add(p,V.sc(d,r)),d)}}
+  const W=seg+1;for(let k=0;k<cnt-1;k++)for(let s=0;s<seg;s++){const i=k*W+s;g.i.push(i,i+W,i+1,i+1,i+W,i+W+1)}return g},
+ prism(poly,depth){const g=G.n(),hd=depth/2,N=poly.length;let cx=0,cy=0;poly.forEach(p=>{cx+=p[0]/N;cy+=p[1]/N});
+  for(const [z,nz] of [[hd,1],[-hd,-1]]){const c=G.v(g,[cx,cy,z],[0,0,nz]);for(const p of poly)G.v(g,[p[0],p[1],z],[0,0,nz]);for(let k=0;k<N;k++){const a=c+1+k,b=c+1+(k+1)%N;if(nz>0)g.i.push(c,a,b);else g.i.push(c,b,a)}}
+  for(let k=0;k<N;k++){const a=poly[k],b=poly[(k+1)%N];let n=V.norm([b[1]-a[1],-(b[0]-a[0]),0]);if(V.dot(n,[a[0]+b[0]-2*cx,a[1]+b[1]-2*cy,0])<0)n=V.sc(n,-1);G.quad(g,[a[0],a[1],-hd],[b[0],b[1],-hd],[b[0],b[1],hd],[a[0],a[1],hd],n)}return g},
+ ribbon(pts,w,y,closed){const g=G.n(),n=pts.length,cnt=closed?n+1:n;for(let k=0;k<cnt;k++){const p=pts[k%n],a=pts[closed?(k-1+n)%n:Math.max(k-1,0)%n],b=pts[closed?(k+1)%n:Math.min(k+1,n-1)];const t=V.norm([b[0]-a[0],0,b[2]-a[2]]),s=[-t[2],0,t[0]];G.v(g,[p[0]+s[0]*w/2,y,p[2]+s[2]*w/2],[0,1,0]);G.v(g,[p[0]-s[0]*w/2,y,p[2]-s[2]*w/2],[0,1,0])}for(let k=0;k<cnt-1;k++){const i=k*2;g.i.push(i,i+2,i+1,i+1,i+2,i+3)}return g},
+ plane(w,d){const g=G.n();G.quad(g,[-w/2,0,d/2],[w/2,0,d/2],[w/2,0,-d/2],[-w/2,0,-d/2],[0,1,0]);return g},
+ helix(R,r,h,turns){const pts=[];const N=turns*24;for(let k=0;k<=N;k++){const a=k/24*TAU;pts.push([Math.cos(a)*R,k/N*h-h/2,Math.sin(a)*R])}return G.tube(pts,r,6)}
+};
+/* ===================== RENDERER ===================== */
+const VS='attribute vec3 aP;attribute vec3 aN;uniform mat4 uM,uVP;varying vec3 vW,vN,vL;void main(){vec4 w=uM*vec4(aP,1.);vW=w.xyz;vL=aP;vN=mat3(uM[0].xyz,uM[1].xyz,uM[2].xyz)*aN;gl_Position=uVP*w;}';
+const FS='precision mediump float;varying vec3 vW,vN,vL;uniform vec3 uC,uE,uCam,uSh;uniform float uMet,uRo,uA,uHi,uT;uniform int uPat;'+
+'void main(){vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;vec3 V=normalize(uCam-vW);vec3 base=uC;float alpha=uA;'+
+'if(uPat==1){vec2 q=vW.xz;vec2 g=abs(fract(q-.5)-.5)/fwidthF(q);float l=1.-min(min(g.x,g.y),1.);vec2 g2=abs(fract(q/5.-.5)-.5)/fwidthF(q/5.);float l2=1.-min(min(g2.x,g2.y),1.);float d=length(vW.xz-uSh.xz);float fade=1.-smoothstep(6.,16.,length(vW.xz));'+
+' base=vec3(.07,.11,.23)+vec3(.12,.3,.5)*l*.35+vec3(.2,.55,.85)*l2*.45;float sh=1.-.55*exp(-d*d/(uSh.y*uSh.y));base*=sh;alpha=fade*.96;gl_FragColor=vec4(base*alpha,alpha);return;}'+
+'if(uPat==2){vec2 q=fract(vL.xz/.1)-.5;if(length(q)<.22)base*=.25;}'+
+'if(uPat==3){vec2 q=fract(vL.xz/.1)-.5;if(length(q)<.2)base=vec3(.75,.7,.5);}'+
+'vec3 L1=normalize(vec3(.5,.9,.45)),L2=normalize(vec3(-.75,.35,-.25)),L3=normalize(vec3(-.25,.45,-1.));'+
+'vec3 amb=mix(vec3(.07,.07,.1),vec3(.24,.29,.42),N.y*.5+.5);'+
+'vec3 dif=base*(1.-uMet*.65);float sp=mix(6.,140.,1.-uRo);vec3 spc=mix(vec3(.18),base*1.3+.15,uMet)*(1.-uRo*.75);'+
+'vec3 col=amb*base*1.15;'+
+'float d1=max(dot(N,L1),0.),d2=max(dot(N,L2),0.),d3=max(dot(N,L3),0.);'+
+'col+=dif*(d1*vec3(1.05,.98,.9)*1.05+d2*vec3(.35,.5,.8)*.55+d3*vec3(.3,.45,.7)*.25);'+
+'vec3 H1=normalize(L1+V),H2=normalize(L2+V);col+=spc*(pow(max(dot(N,H1),0.),sp)*1.3+pow(max(dot(N,H2),0.),sp)*.4)*(sp+8.)/40.;'+
+'float fr=pow(1.-max(dot(N,V),0.),3.);col+=fr*vec3(.35,.6,1.)*(.25+.35*uMet);'+
+'col+=uE;'+
+'col+=uHi*(vec3(1.,.7,.15)*(.28+.18*sin(uT*7.))+fr*vec3(1.,.85,.3)*1.6);'+
+'col=col/(1.+col*.22);col=pow(col,vec3(.95));gl_FragColor=vec4(col*alpha,alpha);}';
+const PFS='precision mediump float;uniform vec3 uId;void main(){gl_FragColor=vec4(uId,1.);}';
+class Engine{
+ constructor(canvas){this.cv=canvas;const o={antialias:true,alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:true};this.gl=canvas.getContext('webgl',o)||canvas.getContext('experimental-webgl',o);if(!this.gl){this.ok=false;return}this.ok=true;const gl=this.gl;
+  this.std=gl.getExtension('OES_standard_derivatives');this.u32=gl.getExtension('OES_element_index_uint');
+  let fs=FS;if(this.std)fs='#extension GL_OES_standard_derivatives : enable\n'+fs.replace(/fwidthF/g,'fwidth');else fs=fs.replace(/fwidthF\(([^)]*\)?)\)/g,'vec2(.02)');
+  this.prog=this.mk(VS,fs);this.pprog=this.mk(VS,PFS);this.loc={};for(const p of [this.prog,this.pprog]){p.u={};p.aP=gl.getAttribLocation(p,'aP');p.aN=gl.getAttribLocation(p,'aN');for(const n of ['uM','uVP','uC','uE','uCam','uSh','uMet','uRo','uA','uHi','uT','uPat','uId'])p.u[n]=gl.getUniformLocation(p,n)}
+  this.nodes=[];this.parts=[];this.sel=-1;this.explode=0;this.time=0;this.cam={yaw:.7,pitch:.45,dist:9,target:[0,1,0],h:null};this.camGoal=null;this.dpr=Math.min(window.devicePixelRatio||1,2);this.q=this.dpr;this.ft=[];
+  this.floor=this.mesh(G.plane(40,40));this.shadow=[0,1.6,0];this.fbo=null;}
+ mk(vs,fs){const gl=this.gl,p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error('Shader: '+gl.getShaderInfoLog(sh));gl.attachShader(p,sh)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error('Link: '+gl.getProgramInfoLog(p));return p}
+ mesh(g,dyn){const gl=this.gl,m={};m.vb=gl.createBuffer();m.nb=gl.createBuffer();m.ib=gl.createBuffer();m.dyn=dyn;this.upd(m,g);let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(let k=0;k<g.p.length;k+=3)for(let a=0;a<3;a++){mn[a]=Math.min(mn[a],g.p[k+a]);mx[a]=Math.max(mx[a],g.p[k+a])}m.c=V.sc(V.add(mn,mx),.5);m.r=V.len(V.sub(mx,mn))/2;return m}
+ upd(m,g){const gl=this.gl,u=g.p.length/3>65535;if(u&&!this.u32)console.warn('big mesh');const U=m.dyn?gl.DYNAMIC_DRAW:gl.STATIC_DRAW;gl.bindBuffer(gl.ARRAY_BUFFER,m.vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.p),U);gl.bindBuffer(gl.ARRAY_BUFFER,m.nb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.n),U);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,u?new Uint32Array(g.i):new Uint16Array(g.i),U);m.cnt=g.i.length;m.it=u?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT}
+ clear(){const gl=this.gl;for(const n of this.nodes)if(n.mesh&&n.own){gl.deleteBuffer(n.mesh.vb);gl.deleteBuffer(n.mesh.nb);gl.deleteBuffer(n.mesh.ib)}this.nodes=[];this.parts=[];this.sel=-1}
+ part(name,desc){this.parts.push({name,desc});return this.parts.length-1}
+ add(o){const n=Object.assign({pos:[0,0,0],rot:[0,0,0],scl:[1,1,1],ex:[0,0,0],part:-1,visible:true,parent:null,col:'#cccccc',met:0,ro:.5,alpha:1,em:null},o);if(n.geo){n.mesh=this.mesh(n.geo,n.dyn);n.own=true;delete n.geo}n.c=typeof n.col==='string'?hex(n.col):n.col;n.e=n.em?(typeof n.em==='string'?hex(n.em):n.em):[0,0,0];this.nodes.push(n);return n}
+ grp(o){return this.add(Object.assign({},o||{}))}
+ world(n){if(n._f===this.frame)return n.w;const ex=V.sc(n.ex,this.explode);let l=M4.trs(V.add(n.pos,ex),n.rot,n.scl);n.w=n.parent?M4.mul(this.world(n.parent),l):l;n._f=this.frame;return n.w}
+ vis(n){while(n){if(!n.visible)return false;n=n.parent}return true}
+ resize(){const r=this.cv.getBoundingClientRect(),w=Math.max(1,Math.round(r.width*this.q)),h=Math.max(1,Math.round(r.height*this.q));if(this.cv.width!==w||this.cv.height!==h){this.cv.width=w;this.cv.height=h}this.cw=r.width;this.ch=r.height}
+ camPos(){const c=this.cam;return V.add(c.target,[Math.cos(c.pitch)*Math.sin(c.yaw)*c.dist,Math.sin(c.pitch)*c.dist,Math.cos(c.pitch)*Math.cos(c.yaw)*c.dist])}
+ matrices(){const asp=(this.cv.width||1)/(this.cv.height||1),fov=asp<0.8?62*DEG:45*DEG;this.P=M4.persp(fov,asp,.05,200);this.eye=this.camPos();this.Vw=M4.look(this.eye,this.cam.target,[0,1,0]);this.VP=M4.mul(this.P,this.Vw);this.fov=fov}
+ draw(pick){const gl=this.gl;this.frame=(this.frame||0)+1;this.resize();this.matrices();gl.viewport(0,0,this.cv.width,this.cv.height);
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
+  const p=pick?this.pprog:this.prog;gl.useProgram(p);gl.uniformMatrix4fv(p.u.uVP,false,this.VP);
+  if(!pick){gl.uniform3fv(p.u.uCam,this.eye);gl.uniform1f(p.u.uT,this.time);gl.uniform3fv(p.u.uSh,this.shadow)}
+  const bind=m=>{gl.bindBuffer(gl.ARRAY_BUFFER,m.vb);gl.enableVertexAttribArray(p.aP);gl.vertexAttribPointer(p.aP,3,gl.FLOAT,false,0,0);if(p.aN>=0){gl.bindBuffer(gl.ARRAY_BUFFER,m.nb);gl.enableVertexAttribArray(p.aN);gl.vertexAttribPointer(p.aN,3,gl.FLOAT,false,0,0)}gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib)};
+  const list=this.nodes.filter(n=>n.mesh&&this.vis(n)),op=list.filter(n=>n.alpha>=1),tr=list.filter(n=>n.alpha<1);
+  const one=n=>{bind(n.mesh);gl.uniformMatrix4fv(p.u.uM,false,this.world(n));if(pick){const id=n.part+1;gl.uniform3f(p.u.uId,(id&15)/15,((id>>4)&15)/15,0)}else{gl.uniform3fv(p.u.uC,n.c);gl.uniform3fv(p.u.uE,n.e);gl.uniform1f(p.u.uMet,n.met);gl.uniform1f(p.u.uRo,n.ro);gl.uniform1f(p.u.uA,n.alpha);gl.uniform1f(p.u.uHi,(n.part>=0&&n.part===this.sel)?1:0);gl.uniform1i(p.u.uPat,n.pat||0)}gl.drawElements(gl.TRIANGLES,n.mesh.cnt,n.mesh.it,0)};
+  if(!pick){gl.disable(gl.BLEND);gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);bind(this.floor);gl.uniformMatrix4fv(p.u.uM,false,M4.trs([0,this.floorY||0,0],[0,0,0],[1,1,1]));gl.uniform1i(p.u.uPat,1);gl.uniform1f(p.u.uHi,0);gl.drawElements(gl.TRIANGLES,this.floor.cnt,this.floor.it,0);gl.depthMask(true);gl.disable(gl.BLEND)}
+  for(const n of op){if(pick&&n.part<0)continue;one(n)}
+  if(!pick&&tr.length){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);const e=this.eye;tr.sort((a,b)=>V.len(V.sub(M4.xf(this.world(b),b.mesh.c),e))-V.len(V.sub(M4.xf(this.world(a),a.mesh.c),e)));for(const n of tr)one(n);gl.depthMask(true);gl.disable(gl.BLEND)}
+  if(pick)for(const n of tr){if(n.part>=0&&!n.nopick)one(n)}}
+ pickAt(x,y){const gl=this.gl,w=this.cv.width,h=this.cv.height;if(!this.fbo||this.fw!==w||this.fh!==h){if(this.fbo){gl.deleteFramebuffer(this.fbo);gl.deleteRenderbuffer(this.rb);gl.deleteRenderbuffer(this.db)}this.fbo=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,this.fbo);this.rb=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,this.rb);gl.renderbufferStorage(gl.RENDERBUFFER,gl.RGBA4,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.RENDERBUFFER,this.rb);this.db=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,this.db);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,this.db);this.fw=w;this.fh=h}
+  gl.bindFramebuffer(gl.FRAMEBUFFER,this.fbo);this.draw(true);const px=new Uint8Array(4),X=Math.round(x*w/this.cw),Y=Math.round(h-y*h/this.ch);gl.readPixels(clamp(X,0,w-1),clamp(Y,0,h-1),1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+  const id=Math.round(px[0]/17)+Math.round(px[1]/17)*16;return px[3]?id-1:-1}
+ partCenter(pi){let s=[0,0,0],c=0,r=0;this.frame++;for(const n of this.nodes)if(n.part===pi&&n.mesh&&this.vis(n)){s=V.add(s,M4.xf(this.world(n),n.mesh.c));c++;r=Math.max(r,n.mesh.r*Math.abs(n.scl[0]))}return c?{c:V.sc(s,1/c),r}:null}
+ project(p){const v=M4.xf4(this.VP,p);if(v[3]<=0)return null;return[(v[0]/v[3]*.5+.5)*this.cw,(1-(v[1]/v[3]*.5+.5))*this.ch]}
+ ray(x,y){const iv=M4.inv(this.VP),nx=x/this.cw*2-1,ny=1-y/this.ch*2,a=M4.xf4(iv,[nx,ny,-1]),b=M4.xf4(iv,[nx,ny,1]);const A=[a[0]/a[3],a[1]/a[3],a[2]/a[3]],B=[b[0]/b[3],b[1]/b[3],b[2]/b[3]];return{o:A,d:V.norm(V.sub(B,A))}}
+}
+
+/* ===================== MODEL HELPERS ===================== */
+const MAT={plast:{met:0,ro:.42},matte:{met:0,ro:.8},metal:{met:1,ro:.22},rubber:{met:0,ro:.95},glass:{met:0,ro:.05,alpha:.35}};
+function A(E,geo,col,m,o){return E.add(Object.assign({geo,col},MAT[m||'plast'],o||{}))}
+function hull(pts){pts=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];for(const p of pts){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(let i=pts.length-1;i>=0;i--){const p=pts[i];while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}up.pop();lo.pop();return lo.concat(up)}
+function resample(pts,n,closed){const L=[0];const P=closed?pts.concat([pts[0]]):pts;for(let k=1;k<P.length;k++)L.push(L[k-1]+V.len(V.sub(P[k],P[k-1])));const T=L[L.length-1],o=[];for(let k=0;k<n;k++){const d=k/(closed?n:n-1)*T;let j=1;while(j<L.length-1&&L[j]<d)j++;const t=(d-L[j-1])/((L[j]-L[j-1])||1);o.push(V.lerp(P[j-1],P[j],t))}return o}
+function along(P,L,d){let j=1;while(j<L.length-1&&L[j]<d)j++;const t=(d-L[j-1])/((L[j]-L[j-1])||1);return V.lerp(P[j-1],P[j],clamp(t,0,1))}
+function cum(P){const L=[0];for(let k=1;k<P.length;k++)L.push(L[k-1]+V.len(V.sub(P[k],P[k-1])));return L}
+function curve(ctrl,n){const o=[];for(let i=0;i<ctrl.length-1;i++){const p0=ctrl[Math.max(i-1,0)],p1=ctrl[i],p2=ctrl[i+1],p3=ctrl[Math.min(i+2,ctrl.length-1)];for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t;o.push([0,1,2].map(a=>.5*((2*p1[a])+(-p0[a]+p2[a])*t+(2*p0[a]-5*p1[a]+4*p2[a]-p3[a])*t2+(-p0[a]+3*p1[a]-3*p2[a]+p3[a])*t3)))}}o.push(ctrl[ctrl.length-1]);return o}
+const gearZ=(z,m,th,hole)=>G.at(G.gear(z,m,th,hole),null,[Math.PI/2,0,0]); // axis Z
+const gearX=(z,m,th,hole)=>G.at(G.gear(z,m,th,hole),null,[0,0,Math.PI/2]); // axis X
+/* ---------- Universal wheeled robot (EV3/SPIKE Prime style) ---------- */
+function buildRobot(E,root,o){o=o||{};const R={};
+ const pc=E.part('Программируемый контроллер (блок)','«Мозг» робота: внутри процессор, память и аккумулятор. Он выполняет программу и по проводам управляет моторами и опрашивает датчики.');
+ const ps=E.part('Экран контроллера','Показывает меню, заряд батареи и значения датчиков. Помогает выбрать и запустить программу прямо на роботе.');
+ const pb=E.part('Кнопки и индикатор','Кнопки служат для выбора программы, а цветной светодиод показывает состояние: зелёный — работает, оранжевый — ожидание, красный — ошибка.');
+ const pp=E.part('Порты подключения','Входные порты (1–4) — для датчиков, выходные (A–D) — для моторов. По кабелю идут питание и данные.');
+ const brick=A(E,G.box(1.7,1.0,2.2,.16),'#e8edf3','plast',{parent:root,pos:[0,1.42,-.15],ex:[0,1.6,0],part:pc});R.brick=brick;
+ A(E,G.box(1.72,.18,2.22,.08),'#334155','plast',{parent:brick,pos:[0,-.42,0],part:pc});
+ A(E,G.box(1.0,.06,.78,.03),'#0f2a3d','plast',{parent:brick,pos:[0,.5,.35],part:ps,em:'#0b4a6e',ex:[0,.5,0]});
+ R.screen=A(E,G.box(.86,.02,.64,0),'#7dd3fc','plast',{parent:brick,pos:[0,.54,.35],part:ps,em:'#1e88b8',ex:[0,.5,0]});
+ A(E,G.box(.56,.1,.42,.05),'#475569','plast',{parent:brick,pos:[0,.52,-.45],part:pb});
+ R.led=A(E,G.torus(.3,.045,32,8),'#22c55e','plast',{parent:brick,pos:[0,.53,-.45],part:pb,em:'#16a34a'});
+ for(const s of [-1,1])for(const k of [-.45,-.15,.15,.45])A(E,G.box(.22,.16,.08,.02),'#111827','plast',{parent:brick,pos:[k*1.2,-.1,s*1.11],part:pp});
+ // chassis
+ const pch=E.part('Шасси (рама)','Прочная рама из балок, к которой крепятся все узлы робота. От неё зависят жёсткость, устойчивость и центр тяжести.');
+ for(const x of [-.62,.62])A(E,G.box(.18,.26,2.9,.05),'#1f2937','matte',{parent:root,pos:[x,.62,-.05],part:pch,ex:[0,-.7,0]});
+ for(const z of [-1.2,.3,1.2])A(E,G.box(1.42,.18,.18,.04),'#374151','matte',{parent:root,pos:[0,.62,z],part:pch,ex:[0,-.7,0]});
+ // motors
+ const pmL=E.part('Левый большой мотор','Сервомотор с редуктором и встроенным датчиком оборотов (энкодером). Вращает левое колесо и точно считает градусы поворота вала.');
+ const pmR=E.part('Правый большой мотор','Такой же мотор для правого колеса. Если моторы крутятся с разной скоростью, робот поворачивает.');
+ const pwL=E.part('Левое колесо','Резиновая шина даёт сцепление с полом. Диаметр колеса D определяет путь за один оборот: S = π·D.');
+ const pwR=E.part('Правое колесо','Колёса стоят на одной оси — это дифференциальный привод: разные скорости колёс = поворот.');
+ R.wheels=[];
+ for(const [s,pm,pw] of [[-1,pmL,pwL],[1,pmR,pwR]]){
+  const m=A(E,G.box(.62,.62,1.85,.16),'#f1f5f9','plast',{parent:root,pos:[s*.98,.86,.05],part:pm,ex:[s*1.0,0,0]});
+  A(E,G.at(G.cyl(.36,.36,.5,28),[0,0,0],[0,0,Math.PI/2]),'#ff8c2b','plast',{parent:m,pos:[s*.15,0,.72],part:pm});
+  A(E,G.box(.5,.3,.7,.1),'#cbd5e1','plast',{parent:m,pos:[0,.32,-.4],part:pm});
+  const w=E.grp({parent:root,pos:[s*1.52,.62,.62],ex:[s*2.1,0,0]});R.wheels.push(w);
+  A(E,G.at(G.tire(.62,.42,.2),null,[0,0,Math.PI/2]),'#151a22','rubber',{parent:w,part:pw});
+  A(E,G.at(G.cyl(.44,.44,.36,28),null,[0,0,Math.PI/2]),'#e2e8f0','plast',{parent:w,part:pw});
+  for(let k=0;k<3;k++)A(E,G.box(.38,.12,.74,.03),'#ff8c2b','plast',{parent:w,rot:[k*Math.PI/3,0,0],part:pw});
+  A(E,G.at(G.cyl(.1,.1,.42,16),null,[0,0,Math.PI/2]),'#94a3b8','metal',{parent:w,part:pw});
+ }
+ const pcs=E.part('Шаровая опора (кастор)','Металлический шарик, который свободно катится в любую сторону. Это третья точка опоры: робот не падает и легко поворачивает.');
+ A(E,G.box(.5,.32,.5,.1),'#334155','plast',{parent:root,pos:[0,.48,-1.35],part:pcs,ex:[0,-.4,-1.1]});
+ A(E,G.sphere(.2,16),'#d1d5db','metal',{parent:root,pos:[0,.2,-1.35],part:pcs,ex:[0,-.4,-1.1]});
+ const pca=E.part('Кабели','Соединяют моторы и датчики с портами контроллера. По ним передаются питание, команды и данные.');
+ for(const s of [-1,1])A(E,G.tube(curve([[s*.4,1.1,-1.2],[s*.7,1.2,-1.55],[s*1.0,1.05,-1.2],[s*1.0,1.0,-.8]],8),.05,6),'#0f172a','rubber',{parent:root,part:pca,ex:[0,.2,-.6]});
+ if(o.us){const pu=E.part('Ультразвуковой датчик','Два «глаза»: один излучает ультразвук (40 кГц), другой принимает эхо. По времени эха датчик вычисляет расстояние до препятствия.');
+  const u=A(E,G.box(1.3,.5,.36,.1),'#f8fafc','plast',{parent:root,pos:[0,1.1,1.28],part:pu,ex:[0,.4,1.2]});R.us=u;
+  for(const x of [-.36,.36]){A(E,G.at(G.cyl(.21,.21,.2,24),null,[Math.PI/2,0,0]),'#111827','plast',{parent:u,pos:[x,0,.2],part:pu});R['eye'+(x>0?'R':'L')]=A(E,G.at(G.cyl(.16,.16,.04,24),null,[Math.PI/2,0,0]),'#9ca3af','metal',{parent:u,pos:[x,0,.31],part:pu,em:'#000000'})}}
+ if(o.color){const pq=E.part('Датчик цвета','Светит на пол и измеряет, сколько света отразилось. Белое отражает много (≈70%), чёрное — мало (≈5–10%).');
+  R.cs=A(E,G.box(.42,.42,.42,.08),'#f8fafc','plast',{parent:root,pos:[0,.38,1.35],part:pq,ex:[0,.3,.9]});A(E,G.at(G.cyl(.12,.12,.06,20),null,[0,0,0]),'#111827','plast',{parent:R.cs,pos:[0,-.22,0],part:pq});
+  A(E,G.box(.18,.4,.5,.03),'#334155','matte',{parent:root,pos:[0,.7,1.15],part:pq})}
+ if(o.gyro){const pg=E.part('Гироскопический датчик','Измеряет угол поворота и угловую скорость робота вокруг вертикальной оси. Помогает поворачивать точно на заданный угол.');
+  R.gy=A(E,G.box(.55,.4,.55,.08),'#f8fafc','plast',{parent:brick,pos:[0,.72,-.45],part:pg,ex:[0,1.1,0]});
+  R.gring=A(E,G.torus(.42,.045,40,8),'#38bdf8','plast',{parent:R.gy,pos:[0,.32,0],part:pg,em:'#0ea5e9'});
+  R.gring2=A(E,G.at(G.torus(.32,.035,40,8),null,[Math.PI/2,0,0]),'#facc15','plast',{parent:R.gy,pos:[0,.32,0],part:pg,em:'#ca8a04'});
+  A(E,G.cyl(.04,.04,1.0,10),'#facc15','plast',{parent:R.gy,pos:[0,.32,0],part:pg,em:'#facc15'})}
+ return R}
+function spinWheels(R,a,b){R.wheels[0].rot[0]=a;R.wheels[1].rot[0]=b===undefined?a:b}
+function pulse(n,col,k){const c=hex(col);n.e=c.map(v=>v*k)}
+/* ===================== MODELS ===================== */
+const MODELS={};
+/* ---- 1.1 Smart hub + motor ---- */
+MODELS.hub={name:'Смарт-хаб и мотор',period:4,cam:{dist:8.5,yaw:.55,pitch:.42,target:[0,.8,0]},
+ controls:[{type:'range',id:'pw',label:'Мощность мотора',min:-100,max:100,step:5,value:60,fmt:v=>v+'%'}],
+ build(E,S,C){const r=E.grp();
+  const ph=E.part('Смарт-хаб','Главный блок робота (как у WeDo 2.0 / SPIKE Essential). Он получает программу с планшета или компьютера по Bluetooth и командует моторами и датчиками.');
+  const h=A(E,G.box(2.3,1.05,1.7,.22),'#f8fafc','plast',{parent:r,pos:[-1.35,.75,0],part:ph});
+  A(E,G.box(2.32,.3,1.72,.12),'#2563eb','plast',{parent:h,pos:[0,-.3,0],part:ph});
+  const pbt=E.part('Кнопка питания','Включает и выключает хаб. Короткое нажатие также подключает хаб к планшету по Bluetooth.');
+  A(E,G.cyl(.3,.3,.14,32),'#e2e8f0','plast',{parent:h,pos:[0,.56,0],part:pbt,ex:[0,1.2,0]});
+  const pl=E.part('Индикатор состояния (светодиод)','Светящееся кольцо показывает состояние: мигает — ищет подключение, горит ровно — подключён, меняет цвет по команде программы.');
+  C.led=A(E,G.torus(.38,.06,40,10),'#22d3ee','plast',{parent:h,pos:[0,.56,0],part:pl,em:'#06b6d4',ex:[0,1.2,0]});
+  const pba=E.part('Батарейный отсек','Здесь стоят батарейки АА или аккумулятор. Они дают энергию хабу, мотору и датчикам.');
+  A(E,G.box(2.0,.12,1.45,.05),'#64748b','plast',{parent:h,pos:[0,-.58,0],part:pba,ex:[0,-1.6,0]});
+  for(const z of [-.45,-.15,.15,.45]){const b=A(E,G.at(G.cyl(.13,.13,1.1,18),null,[0,0,Math.PI/2]),'#f97316','metal',{parent:h,pos:[0,-.28,z],part:pba,ex:[0,-1.1,0]});A(E,G.at(G.cyl(.135,.135,.25,18),null,[0,0,Math.PI/2]),'#1f2937','metal',{parent:b,pos:[.45,0,0],part:pba})}
+  const ppo=E.part('Порты A и B','Разъёмы для подключения мотора и датчиков. Хаб сам узнаёт, что именно подключено.');
+  for(const z of [-.4,.4])A(E,G.box(.12,.3,.45,.04),'#111827','plast',{parent:h,pos:[1.16,.05,z],part:ppo});
+  const pm=E.part('Мотор','Превращает электрическую энергию во вращение вала. Знак мощности (+/−) меняет направление вращения, а величина — скорость.');
+  const m=A(E,G.box(1.3,.95,1.0,.2),'#475569','plast',{parent:r,pos:[1.6,.55,0],part:pm,ex:[1.4,0,0]});
+  A(E,G.box(1.32,.25,1.02,.1),'#f8fafc','plast',{parent:m,pos:[0,.42,0],part:pm});
+  A(E,G.at(G.cyl(.32,.32,.12,28),null,[Math.PI/2,0,0]),'#1e293b','plast',{parent:m,pos:[0,0,.53],part:pm});
+  const pax=E.part('Вал (ось) мотора','Крестообразная ось передаёт вращение на колёса, шестерни и шкивы. Её скорость измеряют в оборотах в минуту.');
+  C.ax=E.grp({parent:m,pos:[0,0,.55],ex:[0,0,1.6]});
+  A(E,G.merge(G.box(.13,.045,1.1,0),G.box(.045,.13,1.1,0)),'#facc15','plast',{parent:C.ax,pos:[0,0,.45],part:pax});
+  A(E,G.at(G.cyl(.55,.55,.14,32),null,[Math.PI/2,0,0]),'#ef4444','plast',{parent:C.ax,pos:[0,0,.7],part:pax});
+  for(let k=0;k<4;k++)A(E,G.sphere(.08,10),'#fde047','plast',{parent:C.ax,pos:[Math.cos(k*TAU/4)*.38,Math.sin(k*TAU/4)*.38,.78],part:pax,em:'#a16207'});
+  const pc=E.part('Кабель','Соединяет мотор с портом хаба: по нему идут питание и сигналы управления.');
+  A(E,G.tube(curve([[-.2,.8,.4],[.3,.9,.8],[.7,.7,.9],[.95,.6,.3]],8),.06,6),'#1f2937','rubber',{parent:r,part:pc});
+  C.ang=0;},
+ update(E,S,C,dt,ph){C.ang+=S.pw/100*TAU*1.2*dt;C.ax.rot[2]=C.ang;const k=.5+.5*Math.sin(S.t*TAU*1.5);pulse(C.led,'#22d3ee',.3+.9*k)},
+ readout(S){const rpm=Math.round(Math.abs(S.pw)*1.6);return '<div class="rhead">Показания ▾</div><div>Мотор: <b>'+(S.pw>0?'по часовой ↻':S.pw<0?'против часовой ↺':'стоит')+'</b></div><div>Скорость ≈ <span class="big">'+rpm+'</span> об/мин</div><div class="bar"><i style="width:'+Math.abs(S.pw)+'%"></i></div><div>Индикатор: <b>мигает (связь есть)</b></div>'}};
+/* ---- 1.2 Gears / belt ---- */
+MODELS.gears={name:'Зубчатая и ремённая передача',period:6,cam:{dist:10,yaw:.25,pitch:.3,target:[0,2.1,0]},
+ controls:[{type:'seg',id:'mode',label:'Передача',options:[['force','На силу'],['speed','На скорость'],['belt','Ремень']],value:'force',rebuild:true}],
+ build(E,S,C){const r=E.grp();const pf=E.part('Основание и стойки','Рама держит оси на точном расстоянии друг от друга, чтобы зубья шестерён правильно входили в зацепление.');
+  A(E,G.box(7,.3,2,.08),'#334155','matte',{parent:r,pos:[0,.15,0],part:pf,ex:[0,-1,0]});
+  const pm=E.part('Мотор (ведущий вал)','Мотор вращает ведущее колесо. Его скорость постоянна, а передача решает, что мы выиграем — силу или скорость.');
+  const m=0.2;let z1=8,z2=24;if(S.mode==='speed'){z1=24;z2=8}C.z1=z1;C.z2=z2;
+  const r1=S.mode==='belt'?.6:m*z1/2,r2=S.mode==='belt'?1.3:m*z2/2,cd=S.mode==='belt'?3.6:r1+r2,x1=-cd/2,x2=cd/2,y=2.4;C.r1=r1;C.r2=r2;
+  for(const x of [x1,x2])A(E,G.box(.35,y,.35,.06),'#475569','matte',{parent:r,pos:[x,y/2+.15,-.55],part:pf,ex:[0,0,-1.2]});
+  A(E,G.box(1.1,1.1,1.2,.18),'#64748b','plast',{parent:r,pos:[x1,y,-1.4],part:pm,ex:[0,0,-1.6]});
+  A(E,G.box(1.12,.3,1.22,.1),'#f8fafc','plast',{parent:r,pos:[x1,y+.5,-1.4],part:pm,ex:[0,0,-1.6]});
+  const pa=E.part('Оси','Металлические оси передают вращение от мотора к колёсам передачи и дальше к механизму.');
+  for(const x of [x1,x2])A(E,G.at(G.cyl(.08,.08,2.2,12),null,[Math.PI/2,0,0]),'#cbd5e1','metal',{parent:r,pos:[x,y,-.3],part:pa});
+  C.g1=E.grp({parent:r,pos:[x1,y,.35],ex:[-.8,0,1.6]});C.g2=E.grp({parent:r,pos:[x2,y,.35],ex:[.8,0,1.6]});
+  if(S.mode!=='belt'){
+   const p1=E.part('Ведущая шестерня (z₁ = '+z1+')','Шестерня на валу мотора. Она толкает зубья ведомой шестерни. Число зубьев z₁ = '+z1+'.');
+   const p2=E.part('Ведомая шестерня (z₂ = '+z2+')','Получает вращение от ведущей и крутится в обратную сторону. Число зубьев z₂ = '+z2+'. Передаточное число i = z₂ / z₁.');
+   A(E,gearZ(z1,m,.32,.1),'#ff8c2b','plast',{parent:C.g1,part:p1});A(E,gearZ(z2,m,.32,.1),'#38bdf8','plast',{parent:C.g2,part:p2});
+   for(const [g,R,p] of [[C.g1,r1,p1],[C.g2,r2,p2]]){A(E,G.at(G.cyl(.22,.22,.42,20),null,[Math.PI/2,0,0]),'#e2e8f0','metal',{parent:g,part:p});A(E,G.box(R*1.1,.1,.1,.03),'#facc15','plast',{parent:g,pos:[R*.45,0,.2],part:p,em:'#a16207'})}
+  }else{
+   const p1=E.part('Ведущий шкив (D₁)','Маленький шкив на валу мотора. Ремень охватывает его и передаёт вращение.');
+   const p2=E.part('Ведомый шкив (D₂)','Большой шкив крутится медленнее, но сильнее. В ремённой передаче оба шкива вращаются в ОДНУ сторону.');
+   for(const [g,R,p,c] of [[C.g1,r1,p1,'#ff8c2b'],[C.g2,r2,p2,'#38bdf8']]){const gg=G.at(G.cyl(R,R,.3,40),null,[Math.PI/2,0,0]);G.merge(gg,G.at(G.cyl(R+.14,R+.14,.06,40),[0,0,.18],[Math.PI/2,0,0]));G.merge(gg,G.at(G.cyl(R+.14,R+.14,.06,40),[0,0,-.18],[Math.PI/2,0,0]));A(E,gg,c,'plast',{parent:g,part:p});A(E,G.box(R*1.1,.1,.1,.03),'#facc15','plast',{parent:g,pos:[R*.45,0,.22],part:p,em:'#a16207'})}
+   const pr=E.part('Ремень','Резиновый ремень передаёт вращение на расстояние без зубьев. Он может проскальзывать — это защищает механизм от поломки.');
+   const pts=[];for(let k=0;k<64;k++){const a=k/64*TAU;pts.push([x1+Math.cos(a)*(r1+.05),y+Math.sin(a)*(r1+.05)]);pts.push([x2+Math.cos(a)*(r2+.05),y+Math.sin(a)*(r2+.05)])}
+   const H=hull(pts).map(p=>[p[0],p[1],.35]);C.belt=resample(H,160,true);C.beltL=cum(C.belt.concat([C.belt[0]]));
+   A(E,G.tube(C.belt,.07,8,true),'#111827','rubber',{parent:r,part:pr,ex:[0,0,2.4]});C.dots=[];for(let k=0;k<10;k++)C.dots.push(A(E,G.sphere(.075,8),'#facc15','plast',{parent:r,part:pr,em:'#facc15',ex:[0,0,2.4]}))}
+  C.lab=[[x1,y+r1+.5,.4],[x2,y+r2+.5,.4]];C.a=0},
+ update(E,S,C,dt){const w=1.6;C.a=S.t*w;C.g1.rot[2]=C.a;
+  if(S.mode==='belt'){C.g2.rot[2]=C.a*C.r1/C.r2;const T=C.beltL[C.beltL.length-1],B=C.belt.concat([C.belt[0]]);C.dots.forEach((d,k)=>{let s=((-C.a*(C.r1+.05))%T+T+k*T/10)%T;d.pos=along(B,C.beltL,s)})}
+  else C.g2.rot[2]=-C.a*C.z1/C.z2+Math.PI/C.z2},
+ labels(S,C){return S.mode==='belt'?[{p:C.lab[0],t:'D₁ (малый)'},{p:C.lab[1],t:'D₂ = 2,2·D₁',c:'cy'}]:[{p:C.lab[0],t:'z₁ = '+C.z1},{p:C.lab[1],t:'z₂ = '+C.z2,c:'cy'}]},
+ readout(S,C){if(S.mode==='belt')return '<div class="rhead">Показания ▾</div><div>Ремённая передача</div><div>i = D₂ / D₁ ≈ <span class="big">2,2</span></div><div>Шкивы крутятся в <b>одну сторону</b></div><div>Ведомый медленнее в 2,2 раза</div>';
+  const i=C.z2/C.z1;return '<div class="rhead">Показания ▾</div><div>i = z₂ / z₁ = '+C.z2+' / '+C.z1+' = <span class="big">'+(i>=1?i:'1/3')+'</span></div><div>'+(i>1?'<b>Выигрыш в силе ×3</b>, скорость ÷3':'<b>Выигрыш в скорости ×3</b>, сила ÷3')+'</div><div>Шестерни крутятся в <b>разные стороны</b></div>'}};
+/* ---- 1.3 Tilt sensor ---- */
+const TILT=[['ровно','Стоп / ждать',0,0],['вперёд','Ехать вперёд',-1,0],['назад','Ехать назад',1,0],['влево','Повернуть налево',0,1],['вправо','Повернуть направо',0,-1]];
+MODELS.tilt={name:'Датчик наклона',period:10,cam:{dist:8,yaw:.6,pitch:.5,target:[0,.9,0]},controls:[],
+ build(E,S,C){const r=E.grp();const pp=E.part('Подставка-шарнир','Шарнир позволяет наклонять платформу в любую сторону, как джойстик.');
+  A(E,G.cyl(1.2,1.4,.3,40),'#334155','matte',{parent:r,pos:[0,.15,0],part:pp});A(E,G.sphere(.35,20),'#94a3b8','metal',{parent:r,pos:[0,.45,0],part:pp});
+  C.pl=E.grp({parent:r,pos:[0,.62,0]});
+  const pf=E.part('Платформа','Площадка, на которой закреплены хаб и датчик. Наклоняя её, мы «показываем» датчику направление.');
+  A(E,G.box(3.2,.16,2.4,.06),'#facc15','plast',{parent:C.pl,pos:[0,0,0],part:pf});
+  const ph=E.part('Смарт-хаб','Получает от датчика номер положения и по программе выбирает действие: ехать, повернуть, проиграть звук.');
+  A(E,G.box(1.5,.7,1.1,.16),'#f8fafc','plast',{parent:C.pl,pos:[-.6,.43,0],part:ph,ex:[-1.2,.6,0]});A(E,G.box(1.52,.2,1.12,.08),'#2563eb','plast',{parent:C.pl,pos:[-.6,.18,0],part:ph,ex:[-1.2,.6,0]});
+  const pt=E.part('Датчик наклона','Внутри — чувствительный элемент (акселерометр), который чувствует направление силы тяжести. Датчик сообщает: ровно, вперёд, назад, влево или вправо.');
+  C.ts=A(E,G.box(.8,.55,.8,.14),'#e2e8f0','plast',{parent:C.pl,pos:[.85,.36,0],part:pt,ex:[1.2,.9,0]});
+  A(E,G.cyl(.2,.2,.08,24),'#0f172a','plast',{parent:C.ts,pos:[0,.3,0],part:pt});
+  C.leds=[];const dirs=[[0,0],[0,-1],[0,1],[-1,0],[1,0]];for(let k=1;k<5;k++){C.leds.push(A(E,G.sphere(.07,10),'#334155','plast',{parent:C.ts,pos:[dirs[k][0]*.27,.3,dirs[k][1]*.27],part:pt}))}
+  A(E,G.tube(curve([[-.2,.4,.3],[.15,.55,.5],[.5,.35,.3]],6),.05,6),'#1f2937','rubber',{parent:C.pl,part:pt});
+  const pa=E.part('Стрелка-команда','Показывает, какую команду программа выдаёт для текущего положения датчика.');
+  C.arrow=E.grp({parent:r,pos:[0,.05,0]});A(E,G.box(.35,.06,1.6,.02),'#ff8c2b','plast',{parent:C.arrow,pos:[0,0,2.6],part:pa,em:'#c2410c'});A(E,G.at(G.cyl(0,.5,.6,24),null,[Math.PI/2,0,0]),'#ff8c2b','plast',{parent:C.arrow,pos:[0,0,3.7],part:pa,em:'#c2410c'});C.stop=A(E,G.cyl(.55,.55,.06,6),'#ef4444','plast',{parent:r,pos:[0,.05,2.9],part:pa,em:'#991b1b'})},
+ update(E,S,C,dt,ph){const k=Math.floor(ph*5)%5,f=ph*5-Math.floor(ph*5),e=Math.sin(Math.PI*clamp(f*1.25,0,1)),T=TILT[k];C.k=k;C.pl.rot=[T[2]*.38*e,0,T[3]*.38*e];
+  C.leds.forEach((l,i)=>{l.e=(i+1===k&&e>.5)?hex('#facc15'):[0,0,0]});C.arrow.visible=k>0&&e>.4;C.stop.visible=!(k>0&&e>.4);C.arrow.rot[1]=[0,0,Math.PI,Math.PI/2,-Math.PI/2][k]},
+ readout(S,C){const T=TILT[C.k||0];return '<div class="rhead">Показания ▾</div><div>Положение: <span class="big">'+T[0]+'</span></div><div>Код датчика: <b>'+(C.k||0)+'</b></div><div>Команда: <b>'+T[1]+'</b></div>'}};
+/* ---- 2.1 Wheeled robot ---- */
+MODELS.robot={name:'Автономный колёсный робот',period:5,cam:{dist:9.5,yaw:.75,pitch:.36,target:[0,1.35,0]},
+ controls:[{type:'range',id:'sp',label:'Скорость колёс',min:0,max:100,step:5,value:40,fmt:v=>v+'%'}],
+ build(E,S,C){const r=E.grp();C.R=buildRobot(E,r,{});C.a=0},
+ update(E,S,C,dt){C.a+=dt*S.sp/100*6;spinWheels(C.R,C.a);pulse(C.R.led,'#22c55e',.4+.6*(.5+.5*Math.sin(S.t*5)))},
+ readout(S){return '<div class="rhead">Показания ▾</div><div>Моторы: <b>B и C</b>, мощность '+S.sp+'%</div><div>Деталей в модели: <span class="big">10</span></div><div>Двигай «Разборку» →</div>'}};
+/* ---- 2.2 Trajectories ---- */
+MODELS.traj={name:'Траектории движения',period:7,cam:{dist:9.5,yaw:.6,pitch:.7,target:[0,.3,0]},
+ controls:[{type:'seg',id:'mode',label:'Манёвр',options:[['str','Прямо'],['piv','Поворот одним колесом'],['tank','Танковый разворот']],value:'str'},{type:'range',id:'n',label:'Обороты колеса n',min:1,max:3,step:.5,value:2,fmt:v=>String(v).replace('.',',')}],
+ build(E,S,C){const sc=.7;C.root=E.grp({scl:[sc,sc,sc]});C.R=buildRobot(E,C.root,{});C.Rw=.62*sc;C.b=1.52*sc;
+  const pt=E.part('След траектории','Линия показывает путь центра робота. Сравни: прямо, поворот вокруг колеса и разворот на месте.');
+  C.trail=A(E,G.ribbon([[0,0,0],[0,0,.01]],.12,.03),'#facc15','plast',{part:pt,em:'#ca8a04',dyn:true});
+  C.trL=A(E,G.ribbon([[0,0,0],[0,0,.01]],.06,.025),'#38bdf8','plast',{part:pt,em:'#0284c7',dyn:true});C.trR=A(E,G.ribbon([[0,0,0],[0,0,.01]],.06,.025),'#ff8c2b','plast',{part:pt,em:'#c2410c',dyn:true});C.last=-1},
+ pose(S,C,u){const arc=S.n*TAU*C.Rw*u,b=C.b;if(S.mode==='str'){const L=S.n*TAU*C.Rw;return{p:[0,0,-L/2+arc],y:0,wl:arc/C.Rw,wr:arc/C.Rw}}
+  if(S.mode==='piv'){const th=arc/(2*b),c=[-b,0,0];return{p:[c[0]+b*Math.cos(th),0,c[2]+b*Math.sin(th)],y:-th,wl:0,wr:arc/C.Rw}}
+  const th=arc/b;return{p:[0,0,0],y:-th,wl:-arc/C.Rw,wr:arc/C.Rw}},
+ update(E,S,C,dt,ph){const u=smooth(clamp(ph/.8,0,1)),P=MODELS.traj.pose(S,C,u);C.root.pos=P.p;C.root.rot=[0,P.y,0];spinWheels(C.R,P.wl,P.wr);
+  const key=S.mode+S.n+Math.round(u*60);if(key!==C.last){C.last=key;const c=[],l=[],rr=[];for(let k=0;k<=60;k++){const q=MODELS.traj.pose(S,C,u*k/60);c.push([q.p[0],0,q.p[2]]);const s=[Math.cos(q.y),0,-Math.sin(q.y)];l.push(V.add(c[k],V.sc(s,-C.b)));rr.push(V.add(c[k],V.sc(s,C.b)))}
+   const fix=a=>{for(let k=1;k<a.length;k++)if(V.len(V.sub(a[k],a[k-1]))<1e-4)a[k]=V.add(a[k-1],[1e-4,0,1e-4]);return a};
+   E.upd(C.trail.mesh,G.ribbon(fix(c),.14,.035));E.upd(C.trL.mesh,G.ribbon(fix(l),.07,.03));E.upd(C.trR.mesh,G.ribbon(fix(rr),.07,.03))}C.u=u},
+ readout(S,C){const D=5.6,S1=S.n*Math.PI*D,u=C.u||0,t=4.0;const nm={str:'Прямо: оба колеса вперёд',piv:'Левое стоит, правое едет',tank:'Колёса крутятся навстречу'}[S.mode];
+  return '<div class="rhead">Показания ▾</div><div>'+nm+'</div><div>D = 5,6 см, n = '+String(S.n).replace('.',',')+'</div><div>S = n·π·D = <span class="big">'+(S1).toFixed(1).replace('.',',')+' см</span></div><div>Пройдено: '+(S1*u).toFixed(1).replace('.',',')+' см</div><div>v = S/t = '+(S1/t).toFixed(1).replace('.',',')+' см/с (t = 4 с)</div>'}};
+/* ---- 3.1 Ultrasonic ---- */
+MODELS.us={name:'Ультразвуковой датчик',period:3,cam:{dist:11,yaw:1.15,pitch:.35,target:[0,1.1,2.6]},
+ controls:[{type:'range',id:'d',label:'Расстояние до стены',min:10,max:100,step:5,value:50,fmt:v=>v+' см'}],
+ build(E,S,C){const r=E.grp({pos:[0,0,-1]});C.R=buildRobot(E,r,{us:true});
+  const pw=E.part('Препятствие (стена)','Двигай ползунок «Расстояние» — стена отъедет, и эхо будет возвращаться дольше.');
+  C.wall=A(E,G.box(4.5,2.6,.35,.08),'#c2410c','matte',{part:pw});for(let y=0;y<4;y++)A(E,G.box(4.3,.05,.04,0),'#fdba74','matte',{parent:C.wall,pos:[0,(y-1.5)*.62,-.19],part:pw});
+  const pv=E.part('Ультразвуковые волны','Голубые кольца — посланный звук (40 кГц, человек его не слышит), оранжевые — отражённое эхо, которое возвращается к приёмнику.');
+  C.out=[];C.back=[];const ring=G.at(G.torus(1,.035,48,6),null,[Math.PI/2,0,0]);
+  for(let k=0;k<4;k++){C.out.push(A(E,ring,'#38bdf8','plast',{part:pv,em:'#38bdf8',alpha:.8,nopick:true}));C.back.push(A(E,ring,'#fbbf24','plast',{part:pv,em:'#f59e0b',alpha:.8,nopick:true}))}},
+ update(E,S,C,dt,ph){const z0=.62,wz=z0+.6+S.d*.06;C.wall.pos=[0,1.3,wz+.18];spinWheels(C.R,0);const L=wz-z0;
+  const ping=ph<.12;[C.R.eyeL,C.R.eyeR].forEach((e,i)=>e.e=(i==0&&ph<.1)||(i==1&&ph>.5&&ph<.62)?hex('#38bdf8'):[0,0,0]);
+  for(let k=0;k<4;k++){const o=C.out[k],b=C.back[k];const t1=ph*2-k*.05;o.visible=t1>0&&t1<1;if(o.visible){const z=z0+L*t1,s=.25+t1*.9;o.pos=[-.25,1.1,z];o.scl=[s,s,s];o.alpha=.85*(1-t1*.5)}
+   const t2=(ph-.5)*2-k*.05;b.visible=t2>0&&t2<1;if(b.visible){const z=wz-L*t2,s=.6+t2*.6;b.pos=[.25,1.1,z];b.scl=[s,s,s];b.alpha=.8*(1-t2*.4)}}C.L=L},
+ labels(S,C){return[{p:[0,2.3,(.62+.6+S.d*.06+ .62)/2],t:'s = '+S.d+' см',c:'cy'}]},
+ readout(S){const t=2*S.d/100/343*1000;return '<div class="rhead">Показания ▾</div><div>Расстояние: <span class="big">'+S.d+' см</span></div><div>Время эха t = <b>'+t.toFixed(2).replace('.',',')+' мс</b></div><div>v звука = 343 м/с</div><div>s = v·t / 2</div>'}};
+/* ---- 3.2 Line follower ---- */
+function trackPt(a){return[4.6*Math.cos(a)+.7*Math.cos(2*a),0,3.0*Math.sin(a)+.5*Math.sin(3*a)]}
+MODELS.line={name:'Датчик цвета и езда по линии',period:16,cam:{dist:17,yaw:.2,pitch:1.0,target:[0,0,.3]},
+ controls:[{type:'range',id:'thr',label:'Порог (серый)',min:20,max:60,step:1,value:38,fmt:v=>v+'%'}],
+ build(E,S,C){const pb=E.part('Белое поле','Белая поверхность отражает почти весь свет датчика — около 70%.');
+  A(E,G.box(12.6,.06,9.4,.03),'#f1f5f9','matte',{pos:[0,.03,0],part:pb});
+  const pl=E.part('Чёрная линия трассы','Чёрная изолента поглощает свет: датчик видит лишь 5–10% отражения. Робот едет по КРАЮ линии.');
+  const tp=[];for(let k=0;k<240;k++)tp.push(trackPt(k/240*TAU));C.tp=tp;A(E,G.ribbon(tp,.5,.07,true),'#0b0f19','matte',{part:pl});
+  const sc=.55;C.root=E.grp({scl:[sc,sc,sc]});C.R=buildRobot(E,C.root,{color:true});C.sc=sc;
+  const pbm=E.part('Луч и световое пятно','Красный светодиод датчика освещает пол, а фотоэлемент измеряет яркость отражённого света.');
+  C.beam=A(E,G.cyl(.09,.22,.32,20),'#ef4444','plast',{parent:C.root,pos:[0,.05,1.35],part:pbm,em:'#ef4444',alpha:.55,nopick:true});
+  C.spot=A(E,G.cyl(.38,.38,.01,24),'#ff2d2d','plast',{part:pbm,em:'#ff3b3b',alpha:.75,nopick:true});C.wl=0;C.wr=0},
+ update(E,S,C,dt,ph){const a=ph*TAU,e=.27*Math.sin(ph*TAU*14);const p=trackPt(a),q=trackPt(a+.01);const t=V.norm(V.sub(q,p)),n=[t[2],0,-t[0]];const pos=V.add(p,V.sc(n,e));
+  const yaw=Math.atan2(t[0],t[2])+.35*Math.cos(ph*TAU*14);C.root.pos=[pos[0],.07,pos[2]];C.root.rot=[0,yaw,0];
+  const sp=V.add(pos,[Math.sin(yaw)*1.35*C.sc,0,Math.cos(yaw)*1.35*C.sc]);C.spot.pos=[sp[0],.08,sp[2]];
+  let dm=1e9;for(const z of C.tp){const d=Math.hypot(z[0]-sp[0],z[2]-sp[2]);if(d<dm)dm=d}
+  const refl=Math.round(lerp(7,71,smooth((dm-.12)/.3)));C.refl=refl;const err=refl-S.thr;C.pl=clamp(50+err*.9,0,100);C.pr=clamp(50-err*.9,0,100);C.wl+=C.pl/100*dt*9;C.wr+=C.pr/100*dt*9;spinWheels(C.R,C.wl,C.wr);
+  C.spot.e=hex(refl<S.thr?'#7f1d1d':'#ff3b3b')},
+ readout(S,C){const r=C.refl||0;return '<div class="rhead">Показания ▾</div><div>Отражение: <span class="big">'+r+'%</span> '+(r<S.thr?'(чёрное)':'(белое)')+'</div><div class="bar"><i style="width:'+r+'%"></i></div><div>Левый мотор: <b>'+Math.round(C.pl||0)+'%</b></div><div class="bar"><i style="width:'+(C.pl||0)+'%"></i></div><div>Правый мотор: <b>'+Math.round(C.pr||0)+'%</b></div><div class="bar"><i style="width:'+(C.pr||0)+'%"></i></div>'}};
+/* ---- 3.3 Touch bumper ---- */
+MODELS.touch={name:'Датчик касания (бампер)',period:8,cam:{dist:12,yaw:1.0,pitch:.55,target:[0,.8,1]},controls:[],
+ build(E,S,C){C.root=E.grp();C.R=buildRobot(E,C.root,{});
+  const pbu=E.part('Бампер','Широкая планка впереди робота. При ударе она сдвигается назад и нажимает на датчик касания.');
+  C.bump=E.grp({parent:C.root,pos:[0,.75,1.75],ex:[0,0,1.6]});A(E,G.box(2.9,.42,.28,.12),'#ff8c2b','plast',{parent:C.bump,part:pbu});A(E,G.box(2.95,.12,.3,.05),'#1f2937','rubber',{parent:C.bump,pos:[0,0,.06],part:pbu});
+  const psp=E.part('Пружины','Возвращают бампер на место после удара, чтобы датчик снова был готов.');
+  C.spr=[];for(const x of [-.9,.9]){C.spr.push(A(E,G.at(G.helix(.1,.025,1,5),null,[Math.PI/2,0,0]),'#cbd5e1','metal',{parent:C.root,pos:[x,.75,1.45],part:psp,ex:[0,0,.8]}))}
+  const pts=E.part('Датчик касания (кнопка)','Простой выключатель: нажат = 1, отпущен = 0. Программа проверяет его состояние и запускает манёвр объезда.');
+  C.ts=A(E,G.box(.55,.4,.5,.08),'#f8fafc','plast',{parent:C.root,pos:[0,.75,1.25],part:pts,ex:[0,.6,.5]});C.tbtn=A(E,G.at(G.cyl(.12,.12,.2,16),null,[Math.PI/2,0,0]),'#ef4444','plast',{parent:C.ts,pos:[0,0,.3],part:pts});
+  for(const x of [-.9,.9])A(E,G.box(.2,.3,.5,.04),'#334155','matte',{parent:C.root,pos:[x,.75,1.15],part:pts});
+  const pw=E.part('Препятствие','Стена, в которую упирается робот. Датчик касания «чувствует» её только при прямом контакте.');C.wall=A(E,G.box(5,2,.4,.08),'#7c3aed','matte',{pos:[0,1,4.4],part:pw})},
+ update(E,S,C,dt,ph){let z,y=0,c=0,st;const z0=-2.2,zc=4.4-.2-1.75-.14-.05;
+  if(ph<.4){const u=ph/.4;z=lerp(z0,zc,u*u*(1.6-.6*u));st='Едем вперёд'}else if(ph<.5){z=zc+.0;c=smooth((ph-.4)/.03)*(1-smooth((ph-.47)/.03));st='Касание! Датчик = 1'}else if(ph<.62){z=lerp(zc,zc-1.4,smooth((ph-.5)/.12));st='Отъезд назад'}else if(ph<.8){z=zc-1.4;y=smooth((ph-.62)/.18)*Math.PI/2;st='Поворот на 90°'}else{z=zc-1.4;y=Math.PI/2;st='Объезжаем'}
+  let x=0;if(ph>=.8){x=lerp(0,2.5,smooth((ph-.8)/.2))}C.root.pos=[x,0,z];C.root.rot=[0,y,0];C.bump.pos=[0,.75,1.75-c*.22];C.spr.forEach(s=>s.scl=[1,1,1-c*.4]);C.tbtn.e=c>.5?hex('#ef4444'):[0,0,0];C.c=c>.5;C.st=st;
+  const ww=ph<.4?z*2:ph<.62?z*2:z*2+y*3;spinWheels(C.R,ww,ph>.62&&ph<.8?-ww:ww)},
+ readout(S,C){return '<div class="rhead">Показания ▾</div><div>Датчик касания: <span class="big" style="color:'+(C.c?'#f87171':'#38bdf8')+'">'+(C.c?'1 — нажат':'0 — отпущен')+'</span></div><div>Действие: <b>'+(C.st||'')+'</b></div>'}};
+/* ---- 4.1 Gyro ---- */
+MODELS.gyro={name:'Гироскопический датчик',period:6,cam:{dist:10,yaw:.4,pitch:.85,target:[0,.6,0]},
+ controls:[{type:'seg',id:'tg',label:'Целевой угол',options:[['90','90°'],['180','180°'],['270','270°']],value:'90'}],
+ build(E,S,C){C.root=E.grp();C.R=buildRobot(E,C.root,{gyro:true});
+  const pd=E.part('Шкала углов','Круговая шкала на полу: каждые 30° отмечены рисками. Жёлтый маркер — целевой угол, голубая дуга — уже повёрнутый угол.');
+  A(E,G.at(G.torus(3.2,.05,96,6),null,[0,0,0]),'#38bdf8','plast',{pos:[0,.04,0],part:pd,em:'#0369a1'});
+  for(let k=0;k<12;k++){const a=-k*30*DEG;A(E,G.box(.06,.03,k%3?.35:.6,0),'#e2e8f0','plast',{pos:[Math.sin(a)*3.2,.05,Math.cos(a)*3.2],rot:[0,a,0],part:pd,em:'#64748b'})}
+  C.tm=A(E,G.at(G.cyl(0,.3,.55,4),null,[Math.PI/2,0,0]),'#facc15','plast',{part:pd,em:'#ca8a04'});
+  C.arc=A(E,G.ribbon([[0,0,3],[0,0,3.01]],.25,.06),'#38bdf8','plast',{part:pd,em:'#0ea5e9',dyn:true,alpha:.8});C.lk=''},
+ update(E,S,C,dt,ph){const tg=+S.tg;let a;if(ph<.55){const u=ph/.55;a=tg*(1-Math.pow(1-u,2.6))}else if(ph<.85)a=tg;else a=tg*(1-smooth((ph-.85)/.15));C.ang=a;C.root.rot=[0,-a*DEG,0];
+  const ta=-tg*DEG;C.tm.pos=[Math.sin(ta)*3.75,.3,Math.cos(ta)*3.75];C.tm.rot=[0,ta+Math.PI,0];
+  C.R.gring.rot=[0,S.t*8,0];C.R.gring2.rot=[0,0,S.t*5];spinWheels(C.R,a*DEG*2,-a*DEG*2);
+  const key=Math.round(a);if(key!==C.lk){C.lk=key;const pts=[];const N=Math.max(2,Math.round(a/3));for(let k=0;k<=N;k++){const q=-(a*k/N)*DEG;pts.push([Math.sin(q)*2.75,0,Math.cos(q)*2.75])}if(a<.5){pts.length=0;pts.push([0,0,2.75],[0.001,0,2.751])}E.upd(C.arc.mesh,G.ribbon(pts,.32,.06))}
+  C.pw=ph<.55?Math.round(clamp((tg-a)/tg*100+8,8,60)):0},
+ labels(S,C){return[{p:[0,2.6,0],t:'Угол: '+Math.round(C.ang||0)+'°',c:'cy'}]},
+ readout(S,C){return '<div class="rhead">Показания ▾</div><div>Гироскоп: <span class="big">'+Math.round(C.ang||0)+'°</span></div><div>Цель: <b>'+S.tg+'°</b> (поворот направо)</div><div>Мощность поворота: <b>'+(C.pw||0)+'%</b></div><div class="bar"><i style="width:'+(C.pw||0)+'%"></i></div><div>'+(Math.abs((C.ang||0)-S.tg)<1?'<b style="color:#34d399">✔ Стоп: угол достигнут</b>':'Замедляемся у цели…')+'</div>'}};
+/* ---- 4.2 Sumo + gearbox ---- */
+MODELS.sumo={name:'Силовой редуктор и робот-сумоист',period:7,cam:{dist:13,yaw:.75,pitch:.5,target:[0,.8,-.8]},
+ controls:[{type:'seg',id:'mode',label:'Редуктор',options:[['force','На силу (i = 9)'],['speed','На скорость (i = 1/9)']],value:'force',rebuild:true}],
+ build(E,S,C){const pr=E.part('Ринг (дохё)','Чёрный круг с белой границей. Цель — вытолкнуть соперника за белую линию.');
+  A(E,G.cyl(5.6,5.6,.16,72),'#0b0f19','matte',{pos:[0,.08,0],part:pr});A(E,G.torus(5.45,.1,96,6),'#f8fafc','matte',{pos:[0,.17,0],part:pr});
+  C.root=E.grp({pos:[0,.16,0]});const r=C.root;
+  const pb=E.part('Тяжёлый низкий корпус','Чем ниже центр тяжести и больше масса (до допустимого предела), тем сложнее сопернику опрокинуть или сдвинуть робота.');
+  A(E,G.box(2.4,.55,2.5,.1),'#b91c1c','plast',{parent:r,pos:[0,.45,0],part:pb});A(E,G.box(1.4,.35,1.3,.1),'#7f1d1d','plast',{parent:r,pos:[-.25,.88,-.3],part:pb,ex:[0,1,0]});
+  const pw=E.part('Клин (отвал)','Наклонный металлический нож поддевает соперника снизу: тот теряет сцепление колёс с рингом.');
+  A(E,G.at(G.prism([[0,.04],[0,.62],[1.0,.03]],2.5),null,[0,-Math.PI/2,0]),'#cbd5e1','metal',{parent:r,pos:[0,.12,1.25],part:pw,ex:[0,0,1.2]});
+  const pwh=E.part('Колёса с шинами','Широкие резиновые колёса дают максимальное сцепление. Их вращает выходной вал редуктора.');C.wh=[];
+  for(const s of [-1,1]){const w=E.grp({parent:r,pos:[s*1.38,.55,-.55],ex:[s*.8,0,0]});C.wh.push(w);A(E,G.at(G.tire(.55,.4,.18),null,[0,0,Math.PI/2]),'#111827','rubber',{parent:w,part:pwh});A(E,G.at(G.cyl(.36,.36,.42,24),null,[0,0,Math.PI/2]),'#facc15','plast',{parent:w,part:pwh});A(E,G.box(.44,.1,.6,.03),'#1f2937','plast',{parent:w,part:pwh})}
+  const pg=E.part('Двухступенчатый редуктор','Две пары шестерён 10→30 и 10→30. Общее передаточное число i = 3·3 = 9: выигрыш в силе (крутящем моменте) в 9 раз, но скорость в 9 раз меньше.');
+  const pmo=E.part('Мотор редуктора','Быстрый мотор с небольшой силой. Редуктор превращает его скорость в мощное усилие.');
+  const m=.05,f=S.mode==='force',za=f?10:30,zb=f?30:10;C.za=za;C.zb=zb;
+  const W=[.55,-.55],I=[.55+.8,-.55+.6],M=[I[0]+.0,I[1]+1.0];C.cen={W,I,M};const gx=1.78;
+  A(E,G.box(.06,1.9,2.4,.03),'#93c5fd','glass',{parent:r,pos:[gx+.25,1.2,.1],part:pg,ex:[1.8,0,0],alpha:.18});
+  A(E,G.box(.9,.6,.9,.12),'#475569','plast',{parent:r,pos:[gx-.6,M[0],M[1]],part:pmo,ex:[0,1.3,0]});
+  C.gM=E.grp({parent:r,pos:[gx,M[0],M[1]],ex:[1.2,0,0]});C.gIa=E.grp({parent:r,pos:[gx,I[0],I[1]],ex:[1.2,0,0]});C.gIb=E.grp({parent:r,pos:[gx-.2,I[0],I[1]],ex:[.8,0,0]});C.gW=E.grp({parent:r,pos:[gx-.2,W[0],W[1]],ex:[.8,0,0]});
+  A(E,gearX(za,m,.15,.05),'#ff8c2b','plast',{parent:C.gM,part:pg});A(E,gearX(zb,m,.15,.05),'#38bdf8','plast',{parent:C.gIa,part:pg});A(E,gearX(za,m,.15,.05),'#ff8c2b','plast',{parent:C.gIb,part:pg});A(E,gearX(zb,m,.15,.05),'#38bdf8','plast',{parent:C.gW,part:pg});
+  for(const P of [M,I,W])A(E,G.at(G.cyl(.05,.05,.7,10),null,[0,0,Math.PI/2]),'#e2e8f0','metal',{parent:r,pos:[gx-.15,P[0],P[1]],part:pg});
+  const po=E.part('Соперник','Учебный соперник. В режиме «на силу» наш робот медленно, но уверенно выталкивает его с ринга.');C.op=A(E,G.box(1.9,1.0,1.9,.14),'#64748b','plast',{part:po});A(E,G.box(1.2,.2,1.2,.06),'#38bdf8','plast',{parent:C.op,pos:[0,.55,0],part:po,em:'#0c4a6e'});
+  const ang=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]);C.al1=ang(M,I);C.al2=ang(I,W);C.a=0},
+ update(E,S,C,dt,ph){const f=S.mode==='force';const wm=f?7:1.4;const a=S.t*wm;const p1=TAU/C.za,p2=TAU/C.zb;
+  const mesh=(a,za,zb,al)=>({o1:al,o2:al+Math.PI+(TAU/zb)/2,b:-a*za/zb});
+  const s1=mesh(a,C.za,C.zb,C.al1);C.gM.rot=[s1.o1+a,0,0];const ia=s1.o2+s1.b;C.gIa.rot=[ia,0,0];const ib=-a*C.za/C.zb;const s2=mesh(ib,C.za,C.zb,C.al2);C.gIb.rot=[s2.o1+ib,0,0];const wa=-ib*C.za/C.zb;C.gW.rot=[s2.o2+s2.b,0,0];
+  C.wh.forEach(w=>w.rot[0]=-wa);
+  let z,oz;if(f){const u=smooth(clamp(ph/.75,0,1));z=-3.2+u*4.0;oz=Math.max(z+2.3,.9+ u*3.6);if(ph<.15){oz=1.2}oz=Math.max(oz,z+2.35)}else{const u=clamp(ph/.3,0,1);z=-3.2+u*u*3.0;if(ph>.3){z=-.2-Math.sin(clamp((ph-.3)/.5,0,1)*Math.PI/2)*1.5}oz=Math.max(1.2,z+2.35)}
+  if(ph>.85){const k=smooth((ph-.85)/.15);z=lerp(z,-3.2,k);oz=lerp(oz,1.2,k)}C.root.pos=[0,.16,z];C.op.pos=[0,.66,oz];C.z=z},
+ readout(S,C){const f=S.mode==='force';return '<div class="rhead">Показания ▾</div><div>i = (z₂/z₁)·(z₄/z₃) = <span class="big">'+(f?'9':'1/9')+'</span></div><div>Крутящий момент: <b>'+(f?'×9 💪':'÷9')+'</b></div><div>Скорость колёс: <b>'+(f?'÷9 🐢':'×9 🚀')+'</b></div><div>'+(f?'<b style="color:#34d399">Выталкиваем соперника!</b>':'<b style="color:#f87171">Не хватает силы — нас отталкивают</b>')+'</div>'}};
+/* ---- 5.1 Manipulator ---- */
+const ARM={L1:2.2,L2:1.9,Lc:.95,sy:1.0};
+function armIK(yawDeg,r,h){const y=h+ARM.Lc-ARM.sy,d=Math.min(Math.hypot(r,y),ARM.L1+ARM.L2-.01);const t2=Math.acos(clamp((d*d-ARM.L1*ARM.L1-ARM.L2*ARM.L2)/(2*ARM.L1*ARM.L2),-1,1));const phi=Math.atan2(r,y);const t1=phi-Math.atan2(ARM.L2*Math.sin(t2),ARM.L1+ARM.L2*Math.cos(t2));return[yawDeg,t1/DEG,t2/DEG,(Math.PI-t1-t2)/DEG]}
+MODELS.arm={name:'Робот-манипулятор (4 степени свободы)',period:12,cam:{dist:8.6,yaw:.9,pitch:.36,target:[0,1.5,.6]},
+ controls:[{type:'range',id:'j0',label:'1. Основание',min:-170,max:170,step:1,value:0,fmt:v=>v+'°',manual:true},{type:'range',id:'j1',label:'2. Плечо',min:-20,max:110,step:1,value:25,fmt:v=>v+'°',manual:true},{type:'range',id:'j2',label:'3. Локоть',min:0,max:150,step:1,value:70,fmt:v=>v+'°',manual:true},{type:'range',id:'j3',label:'4. Запястье',min:-60,max:150,step:1,value:60,fmt:v=>v+'°',manual:true},{type:'range',id:'cl',label:'Захват',min:0,max:100,step:1,value:60,fmt:v=>v+'%',manual:true}],
+ playLabel:'▶ Демо-цикл',
+ build(E,S,C){const r=E.grp();
+  const pb=E.part('Основание (степень свободы 1)','Поворачивает всю руку вокруг вертикальной оси — как человек поворачивается корпусом. Внутри — мощный сервопривод.');
+  A(E,G.cyl(1.25,1.4,.32,48),'#1f2937','matte',{parent:r,pos:[0,.16,0],part:pb,ex:[0,-.8,0]});C.base=E.grp({parent:r,pos:[0,.32,0]});A(E,G.cyl(.95,1.0,.4,48),'#ff8c2b','plast',{parent:C.base,pos:[0,.2,0],part:pb});
+  const ps=E.part('Плечо (степень свободы 2)','Поднимает и опускает всю руку. На этот сустав приходится самая большая нагрузка, поэтому здесь стоит самый сильный мотор.');
+  A(E,G.box(.9,.8,.9,.14),'#334155','plast',{parent:C.base,pos:[0,.75,0],part:ps});C.sh=E.grp({parent:C.base,pos:[0,ARM.sy-.32,0],ex:[0,.6,0]});A(E,G.at(G.cyl(.38,.38,1.1,32),null,[0,0,Math.PI/2]),'#facc15','metal',{parent:C.sh,part:ps});
+  const pu=E.part('Звено «плечо–локоть»','Лёгкая, но жёсткая балка. Длина звеньев определяет, как далеко рука может дотянуться (рабочую зону).');
+  A(E,G.box(.5,ARM.L1,.42,.14),'#e2e8f0','plast',{parent:C.sh,pos:[0,ARM.L1/2,0],part:pu});
+  const pe=E.part('Локоть (степень свободы 3)','Сгибает руку посередине. Вместе с плечом позволяет доставать до точек на разной высоте и расстоянии.');
+  C.el=E.grp({parent:C.sh,pos:[0,ARM.L1,0],ex:[0,.6,0]});A(E,G.at(G.cyl(.3,.3,.75,32),null,[0,0,Math.PI/2]),'#facc15','metal',{parent:C.el,part:pe});
+  const pf=E.part('Звено «локоть–запястье»','Второе звено руки. Внутри идут провода к запястью и захвату.');A(E,G.box(.4,ARM.L2,.36,.12),'#38bdf8','plast',{parent:C.el,pos:[0,ARM.L2/2,0],part:pf});
+  const pwr=E.part('Запястье (степень свободы 4)','Наклоняет захват, чтобы он подходил к предмету под нужным углом — например, строго сверху.');
+  C.wr=E.grp({parent:C.el,pos:[0,ARM.L2,0],ex:[0,.5,0]});A(E,G.at(G.cyl(.24,.24,.55,24),null,[0,0,Math.PI/2]),'#facc15','metal',{parent:C.wr,part:pwr});A(E,G.box(.7,.22,.38,.06),'#334155','plast',{parent:C.wr,pos:[0,.3,0],part:pwr});
+  const pc=E.part('Захват (схват)','Два пальца сходятся и удерживают предмет. Это «рабочий орган» манипулятора: вместо него можно поставить присоску, сварку или краскопульт.');
+  C.f1=A(E,G.box(.12,.62,.32,.04),'#ef4444','plast',{parent:C.wr,pos:[-.25,.72,0],part:pc,ex:[-.4,.3,0]});C.f2=A(E,G.box(.12,.62,.32,.04),'#ef4444','plast',{parent:C.wr,pos:[.25,.72,0],part:pc,ex:[.4,.3,0]});
+  const pcb=E.part('Светящийся кубик (груз)','Предмет, который робот переносит в демо-цикле из точки А в точку Б.');C.cube=A(E,G.box(.48,.48,.48,.06),'#a3e635','plast',{part:pcb,em:'#4d7c0f'});
+  const pm=E.part('Площадки А и Б','Отметки на столе: отсюда берём груз и сюда кладём.');C.A=[60,2.6];C.B=[-60,2.6];
+  for(const [yw,rr,col] of [[60,2.6,'#22c55e'],[-60,2.6,'#ff8c2b']])A(E,G.cyl(.45,.45,.03,32),col,'plast',{pos:[Math.sin(yw*DEG)*rr,.02,Math.cos(yw*DEG)*rr],part:pm,em:col,alpha:.7});
+  const h=.24,hi=1.4,ka=armIK(60,2.6,h),kaU=armIK(60,2.6,hi),kb=armIK(-60,2.6,h),kbU=armIK(-60,2.6,hi),home=[0,25,70,60];
+  C.keys=[[0,home,60,0],[.1,kaU,80,0],[.2,ka,80,0],[.27,ka,8,0],[.32,ka,8,1],[.42,kaU,8,1],[.58,kbU,8,1],[.68,kb,8,1],[.74,kb,80,1],[.78,kb,80,0],[.86,kbU,80,0],[1,home,60,0]];C.held=0},
+ update(E,S,C,dt,ph){let j=[S.j0,S.j1,S.j2,S.j3],cl=S.cl,held=0;
+  if(S.playing||S.demo){const K=C.keys;let i=0;while(i<K.length-2&&K[i+1][0]<=ph)i++;const u=smooth((ph-K[i][0])/((K[i+1][0]-K[i][0])||1));j=K[i][1].map((v,q)=>lerp(v,K[i+1][1][q],u));cl=lerp(K[i][2],K[i+1][2],u);held=K[i][3]&&K[i+1][3]?1:(K[i][3]&&u<.5?1:0);if(ph>=.32&&ph<.74)held=1;S.j0=Math.round(j[0]);S.j1=Math.round(j[1]);S.j2=Math.round(j[2]);S.j3=Math.round(j[3]);S.cl=Math.round(cl);S._sync=true}
+  C.base.rot=[0,j[0]*DEG,0];C.sh.rot=[j[1]*DEG,0,0];C.el.rot=[j[2]*DEG,0,0];C.wr.rot=[j[3]*DEG,0,0];const o=.06+cl/100*.26;C.f1.pos=[-o,.72,0];C.f2.pos=[o,.72,0];
+  const demoOn=S.playing||S.demo;if(demoOn&&held){E.frame++;const w=E.world(C.wr);C.cube.pos=M4.xf(w,[0,.78,0]);C.cube.rot=[0,j[0]*DEG,0]}else{const ref=demoOn?(ph<.5?C.A:C.B):C.A;C.cube.pos=[Math.sin(ref[0]*DEG)*ref[1],.25,Math.cos(ref[0]*DEG)*ref[1]];C.cube.rot=[0,ref[0]*DEG,0]}
+  C.cube.e=hex('#65a30d').map(v=>v*(.6+.4*Math.sin(S.t*4)));E.frame++;C.tip=M4.xf(E.world(C.wr),[0,.95,0])},
+ labels(S,C){return[{p:[Math.sin(60*DEG)*2.6,.1,Math.cos(60*DEG)*2.6],t:'А'},{p:[Math.sin(-60*DEG)*2.6,.1,Math.cos(-60*DEG)*2.6],t:'Б',c:'cy'}]},
+ readout(S,C){const t=C.tip||[0,0,0];return '<div class="rhead">Показания ▾</div><div>Углы: <b>'+S.j0+'° / '+S.j1+'° / '+S.j2+'° / '+S.j3+'°</b></div><div>Захват: <b>'+(S.cl<20?'сжат ✊':'открыт ✋')+'</b></div><div>Кончик захвата:</div><div class="big">x '+t[0].toFixed(1).replace('.',',')+' · y '+t[1].toFixed(1).replace('.',',')+' · z '+t[2].toFixed(1).replace('.',',')+'</div>'}};
+/* ---- 5.2 Arduino ---- */
+MODELS.ard={name:'Плата Arduino, макетка и сервопривод',period:6,cam:{dist:10.5,yaw:.15,pitch:.85,target:[.3,.4,0]},
+ controls:[{type:'range',id:'U',label:'Напряжение U',min:3,max:9,step:.5,value:5,fmt:v=>String(v).replace('.',',')+' В'},{type:'range',id:'R',label:'Сопротивление R',min:100,max:1000,step:10,value:220,fmt:v=>v+' Ом'}],
+ build(E,S,C){const bx=-2.7;
+  const pb=E.part('Плата Arduino UNO','Маленький компьютер-контроллер. Выполняет программу (скетч) и управляет выводами: подаёт на них 5 В (HIGH) или 0 В (LOW).');
+  const B=A(E,G.box(5.4,.12,4.1,.06),'#0e7490','plast',{pos:[bx,.3,0],part:pb});A(E,G.box(5.0,.01,3.7,0),'#0b5f74','plast',{parent:B,pos:[0,.065,0],part:pb});
+  const pu=E.part('USB-порт','Через него плату подключают к компьютеру: загружают программу и получают питание 5 В.');A(E,G.box(1.15,.75,1.0,.05),'#cbd5e1','metal',{parent:B,pos:[-2.35,.44,1.15],part:pu,ex:[-1.4,0,0]});
+  const pj=E.part('Гнездо питания','Сюда подключают блок питания или батарею 7–12 В. Стабилизатор на плате понижает напряжение до 5 В.');A(E,G.box(1.2,.8,.75,.08),'#111827','plast',{parent:B,pos:[-2.3,.46,-1.35],part:pj,ex:[-1.4,0,0]});A(E,G.at(G.cyl(.2,.2,.1,16),null,[0,0,Math.PI/2]),'#64748b','metal',{parent:B,pos:[-2.92,.46,-1.35],part:pj,ex:[-1.4,0,0]});
+  const pc=E.part('Микроконтроллер ATmega328P','«Мозг» платы: процессор, 32 КБ памяти для программы и 14 цифровых выводов. Именно он выполняет команды digitalWrite и servo.write.');
+  const ch=A(E,G.box(2.7,.26,.62,.04),'#111827','plast',{parent:B,pos:[.75,.2,-.85],part:pc,ex:[0,1.2,0]});for(let k=0;k<14;k++)for(const s of [-1,1])A(E,G.box(.07,.14,.12,0),'#d1d5db','metal',{parent:ch,pos:[-1.25+k*.193,-.06,s*.36],part:pc});
+  const ph=E.part('Колодки выводов (пины)','Ряды гнёзд для проводов: цифровые выводы 0–13, аналоговые A0–A5, а также 5V и GND (земля, «минус»).');
+  const hg=G.box(1.5,.28,.11,.01);A(E,hg,'#0f172a','plast',{parent:B,pos:[.6,.2,1.85],scl:[2.4,1.6,1.6],part:ph,pat:2,ex:[0,.8,.4]});A(E,G.box(1.2,.28,.11,.01),'#0f172a','plast',{parent:B,pos:[.9,.2,-1.85],scl:[2.4,1.6,1.6],part:ph,pat:2,ex:[0,.8,-.4]});
+  const pl=E.part('Встроенные светодиоды','ON — плата получает питание; L — светодиод, подключённый к выводу 13 (мигает в первой программе Blink).');C.Lled=A(E,G.box(.14,.08,.08,0),'#fbbf24','plast',{parent:B,pos:[-.6,.1,.95],part:pl,em:'#f59e0b'});A(E,G.box(.14,.08,.08,0),'#22c55e','plast',{parent:B,pos:[1.9,.1,.2],part:pl,em:'#22c55e'});
+  const px=E.part('Кварц и конденсаторы','Кварцевый резонатор задаёт частоту 16 МГц — «пульс» микроконтроллера. Конденсаторы сглаживают питание.');A(E,G.box(.45,.16,.18,.06),'#e5e7eb','metal',{parent:B,pos:[-.6,.14,-.2],part:px});for(const z of [-.7,-1.1])A(E,G.cyl(.16,.16,.42,16),'#a3a3a3','metal',{parent:B,pos:[-1.45,.27,z],part:px});
+  A(E,G.box(.3,.16,.3,.04),'#cbd5e1','metal',{parent:B,pos:[-2.1,.14,1.85],part:pb});
+  const pbb=E.part('Макетная плата','Плата без пайки: гнёзда в каждом коротком ряду соединены внутри металлической полоской, поэтому детали легко собирать и переставлять.');
+  A(E,G.box(1.9,.2,1.2,.04),'#f8fafc','matte',{pos:[2.3,.22,.55],scl:[2.2,2.2,2.2],part:pbb,pat:2});A(E,G.box(4.2,.02,.05,0),'#ef4444','plast',{pos:[2.3,.45,-.65],part:pbb});A(E,G.box(4.2,.02,.05,0),'#2563eb','plast',{pos:[2.3,.45,1.75],part:pbb});
+  const pr=E.part('Резистор','Ограничивает силу тока, чтобы светодиод не сгорел. Цветные полоски кодируют сопротивление: красный-красный-коричневый = 220 Ом.');
+  const rs=E.grp({pos:[1.6,.75,.55],ex:[0,1.2,0]});A(E,G.at(G.cyl(.15,.15,.75,20),null,[0,0,Math.PI/2]),'#e7d3a7','plast',{parent:rs,part:pr});
+  [['#dc2626',-.2],['#dc2626',-.07],['#7c2d12',.06],['#d4a017',.22]].forEach(([c,x])=>A(E,G.at(G.cyl(.155,.155,.05,20),null,[0,0,Math.PI/2]),c,'plast',{parent:rs,pos:[x,0,0],part:pr}));
+  A(E,G.tube([[-1.0,-.35,0],[-.75,-.35,0],[-.5,0,0],[.5,0,0],[.75,-.35,0],[1.0,-.35,0]],.025,5),'#d1d5db','metal',{parent:rs,part:pr});
+  const pled=E.part('Светодиод (LED)','Светится, когда через него идёт ток в прямом направлении: длинная ножка — «плюс» (анод). На нём падает ≈ 2 В.');
+  const ld=E.grp({pos:[3.05,.55,.55],ex:[0,1.4,0]});C.ledD=A(E,G.merge(G.at(G.sphere(.26,18),[0,.4,0]),G.cyl(.26,.26,.4,20)),'#ef4444','glass',{parent:ld,pos:[0,.35,0],part:pled,alpha:.78});A(E,G.cyl(.31,.31,.06,20),'#dc2626','glass',{parent:ld,pos:[0,.17,0],part:pled,alpha:.8});for(const x of [-.1,.1])A(E,G.cyl(.022,.022,.4,6),'#d1d5db','metal',{parent:ld,pos:[x,-.02,0],part:pled});
+  C.glow=A(E,G.sphere(.55,16),'#ff4d4d','plast',{parent:ld,pos:[0,.75,0],part:pled,em:'#ff2020',alpha:.25,nopick:true});
+  const pwr=E.part('Провода-перемычки','Соединяют выводы Arduino с макетной платой: красный/жёлтый — сигнал, чёрный — земля (GND). Вместе с деталями они образуют замкнутую цепь.');
+  const P13=[bx+.6+(.5)*1.0,.6,1.85],GND=[bx+.6-.8,.6,1.85];
+  C.w1=curve([[P13[0],.62,P13[1]+1.25],[P13[0]+.3,1.5,2.4],[.6,1.3,2.0],[1.0,.6,1.3],[1.0,.5,.55]].map(p=>[p[0],p[1],p[2]]),8);
+  C.w1=curve([[P13[0],.6,1.85],[P13[0]+.2,1.6,2.3],[.4,1.4,1.7],[.85,.55,.55]],10);C.w2=curve([[3.65,.5,.55],[3.9,1.1,1.6],[2.0,1.7,2.9],[GND[0],1.5,2.6],[GND[0],.6,1.85]],10);
+  A(E,G.tube(C.w1,.06,6),'#facc15','plast',{part:pwr,ex:[0,.8,.6]});A(E,G.tube(C.w2,.06,6),'#111827','rubber',{part:pwr,ex:[0,.8,.6]});A(E,G.tube([[1.0+1.4,.5,.55],[2.6,.75,.55],[2.95,.5,.55]],.05,6),'#2563eb','plast',{part:pwr});
+  const ps=E.part('Микросервопривод','Мотор с редуктором и датчиком угла. По команде servo.write(угол) поворачивает качалку точно на 0–180°.');
+  const sv=A(E,G.box(1.3,.95,.65,.08),'#1d4ed8','plast',{pos:[2.4,.48,-2.3],part:ps,ex:[1,0,-1.2]});A(E,G.box(1.9,.1,.65,.03),'#1d4ed8','plast',{parent:sv,pos:[0,.2,0],part:ps});A(E,G.cyl(.22,.22,.25,18),'#f8fafc','plast',{parent:sv,pos:[-.3,.55,0],part:ps});
+  C.horn=E.grp({parent:sv,pos:[-.3,.7,0]});A(E,G.box(1.25,.08,.22,.05),'#f8fafc','plast',{parent:C.horn,pos:[.35,0,0],part:ps});A(E,G.box(.12,.12,.12,.03),'#f8fafc','plast',{parent:C.horn,pos:[.9,.06,0],part:ps});
+  for(const [c,o] of [['#7c2d12',-.12],['#dc2626',0],['#f97316',.12]])A(E,G.tube(curve([[2.4+.66,.35,-2.3+o],[3.4,.3,-1.8+o],[2.0,.9,-1.6],[bx+.9+o*2,1.0,-1.6],[bx+.9+o*2,.55,-1.85]],8),.04,5),c,'rubber',{part:ps});
+  const pe=E.part('Электроны (ток)','Светящиеся точки показывают движение заряда по цепи. Чем больше сила тока I, тем быстрее «бегут» точки.');
+  const path=C.w1.concat([[1.0,.6,.55],[2.2,.6,.55],[2.6,.75,.55],[3.0,.75,.55],[3.1,.75,.55]],C.w2.slice(1));C.path=path;C.pL=cum(path);C.el=[];for(let k=0;k<18;k++)C.el.push(A(E,G.sphere(.08,8),'#fde047','plast',{part:pe,em:'#facc15',nopick:true}));C.s=0},
+ update(E,S,C,dt,ph){const I=Math.max(0,(S.U-2)/S.R);C.I=I;const k=clamp(I/.02,0,1.6);C.ledD.e=hex('#ff3030').map(v=>v*k*.9);C.glow.alpha=clamp(.12+k*.35,0,.6);C.glow.scl=[.7+k*.4,.7+k*.4,.7+k*.4];
+  C.s+=dt*(.4+I*90);const T=C.pL[C.pL.length-1];C.el.forEach((e,i)=>{e.pos=along(C.path,C.pL,(C.s+i*T/18)%T)});C.Lled.e=Math.sin(S.t*4)>0?hex('#f59e0b'):[0,0,0];
+  const sa=(1-Math.cos(ph*TAU))/2*180;C.sa=sa;C.horn.rot=[0,(sa-90)*DEG,0]},
+ readout(S,C){const I=C.I*1000;const warn=I>20;return '<div class="rhead">Показания ▾</div><div>I = (U − 2 В) / R = <span class="big">'+I.toFixed(1).replace('.',',')+' мА</span></div><div class="bar"><i style="width:'+clamp(I/30*100,0,100)+'%;'+(warn?'background:#f87171':'')+'"></i></div><div>'+(warn?'<b style="color:#f87171">⚠ Больше 20 мА — светодиод перегреется!</b>':'<b style="color:#34d399">✔ Ток безопасный</b>')+'</div><div>Серво: <b>'+Math.round(C.sa||0)+'°</b></div>'}};
+
+/* ===================== CONTENT ===================== */
+const F=(n,d)=>'<span class="frac"><span>'+n+'</span><span>'+d+'</span></span>';
+const SVG={
+ hub:'<svg viewBox="0 0 520 200" font-family="Arial" font-size="15"><rect x="20" y="50" width="150" height="100" rx="18" fill="#e2e8f0" stroke="#1e3a8a" stroke-width="3"/><circle cx="95" cy="85" r="16" fill="#22d3ee" stroke="#0e7490" stroke-width="3"/><text x="95" y="135" text-anchor="middle" fill="#1e3a8a" font-weight="bold">Смарт-хаб</text><path d="M170 100 H300" stroke="#111827" stroke-width="5"/><text x="235" y="90" text-anchor="middle" fill="#334155">кабель (порт A)</text><circle cx="350" cy="100" r="45" fill="#fff" stroke="#c2410c" stroke-width="4"/><text x="350" y="108" text-anchor="middle" font-size="26" font-weight="bold" fill="#c2410c">M</text><path d="M395 100 H470" stroke="#ca8a04" stroke-width="7"/><path d="M455 70 a35 35 0 0 1 0 60" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#a)"/><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker></defs><text x="470" y="160" text-anchor="middle" fill="#2563eb">вращение вала</text></svg>',
+ gears:'<svg viewBox="0 0 520 210" font-family="Arial" font-size="15"><circle cx="150" cy="105" r="42" fill="#fed7aa" stroke="#c2410c" stroke-width="4" stroke-dasharray="6 4"/><circle cx="300" cy="105" r="100" fill="#bae6fd" stroke="#0369a1" stroke-width="4" stroke-dasharray="8 5"/><text x="150" y="110" text-anchor="middle" font-weight="bold" fill="#7c2d12">z₁ = 8</text><text x="315" y="110" text-anchor="middle" font-weight="bold" fill="#0c4a6e">z₂ = 24</text><path d="M120 50 a45 45 0 0 1 60 0" fill="none" stroke="#c2410c" stroke-width="3" marker-end="url(#b)"/><path d="M340 20 a90 90 0 0 0 -80 0" fill="none" stroke="#0369a1" stroke-width="3" marker-end="url(#b)"/><defs><marker id="b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs><text x="440" y="190" text-anchor="middle" fill="#334155">i = 24 : 8 = 3</text><text x="80" y="190" text-anchor="middle" fill="#334155">ведущая</text></svg>',
+ motor:'<svg viewBox="0 0 520 220" font-family="Arial" font-size="15"><rect x="190" y="60" width="140" height="100" rx="14" fill="#e2e8f0" stroke="#334155" stroke-width="3"/><rect x="215" y="78" width="90" height="40" rx="5" fill="#7dd3fc" stroke="#0369a1" stroke-width="2"/><text x="260" y="148" text-anchor="middle" font-weight="bold" fill="#0f172a">Контроллер</text><circle cx="80" cy="110" r="34" fill="#fff" stroke="#c2410c" stroke-width="4"/><text x="80" y="118" text-anchor="middle" font-size="22" font-weight="bold" fill="#c2410c">M</text><circle cx="440" cy="110" r="34" fill="#fff" stroke="#c2410c" stroke-width="4"/><text x="440" y="118" text-anchor="middle" font-size="22" font-weight="bold" fill="#c2410c">M</text><path d="M114 110 H190 M330 110 H406" stroke="#111827" stroke-width="4"/><text x="150" y="100" text-anchor="middle">порт B</text><text x="368" y="100" text-anchor="middle">порт C</text><text x="80" y="170" text-anchor="middle">левый мотор</text><text x="440" y="170" text-anchor="middle">правый мотор</text><text x="260" y="40" text-anchor="middle" fill="#334155">датчики → порты 1–4</text></svg>',
+ sensors:'<svg viewBox="0 0 520 200" font-family="Arial" font-size="14"><rect x="20" y="60" width="130" height="70" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="3"/><circle cx="60" cy="95" r="22" fill="#111827"/><circle cx="110" cy="95" r="22" fill="#111827"/><path d="M160 80 q15 15 0 30 M175 72 q22 23 0 46" stroke="#0284c7" stroke-width="3" fill="none"/><text x="85" y="155" text-anchor="middle">ультразвук</text><rect x="215" y="60" width="90" height="70" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="3"/><circle cx="260" cy="95" r="18" fill="#ef4444"/><path d="M260 135 V180" stroke="#ef4444" stroke-width="5"/><text x="260" y="155" text-anchor="middle" dy="40">цвет / свет</text><rect x="370" y="60" width="120" height="70" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="3"/><path d="M385 110 H420 L455 92 M455 110 H475" stroke="#111827" stroke-width="4" fill="none"/><circle cx="420" cy="110" r="4" fill="#111827"/><circle cx="455" cy="110" r="4" fill="#111827"/><text x="430" y="155" text-anchor="middle">касание (0/1)</text></svg>',
+ gyro:'<svg viewBox="0 0 520 220" font-family="Arial" font-size="15"><circle cx="160" cy="110" r="85" fill="none" stroke="#38bdf8" stroke-width="4"/><path d="M160 110 V25" stroke="#334155" stroke-width="3"/><path d="M160 110 L245 110" stroke="#ca8a04" stroke-width="5"/><path d="M160 45 A65 65 0 0 1 225 110" fill="none" stroke="#c2410c" stroke-width="4"/><text x="215" y="58" fill="#c2410c" font-weight="bold">90°</text><text x="160" y="210" text-anchor="middle">старт → цель</text><rect x="320" y="40" width="170" height="140" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="3"/><text x="405" y="75" text-anchor="middle" font-weight="bold">Пока угол &lt; цели:</text><text x="405" y="105" text-anchor="middle">крутим моторы</text><text x="405" y="135" text-anchor="middle">Иначе — СТОП</text><text x="405" y="165" text-anchor="middle" fill="#0369a1">(обратная связь)</text></svg>',
+ gearbox:'<svg viewBox="0 0 520 200" font-family="Arial" font-size="15"><circle cx="70" cy="100" r="22" fill="#fed7aa" stroke="#c2410c" stroke-width="3"/><circle cx="160" cy="100" r="62" fill="#bae6fd" stroke="#0369a1" stroke-width="3"/><circle cx="160" cy="100" r="22" fill="#fed7aa" stroke="#c2410c" stroke-width="3"/><circle cx="250" cy="100" r="62" fill="#bae6fd" stroke="#0369a1" stroke-width="3" opacity=".8"/><text x="70" y="160" text-anchor="middle">10</text><text x="160" y="185" text-anchor="middle">30 | 10</text><text x="270" y="185" text-anchor="middle">30 → колесо</text><text x="420" y="80" text-anchor="middle" font-weight="bold" fill="#0f172a">i = 3 · 3 = 9</text><text x="420" y="110" text-anchor="middle" fill="#334155">момент ×9</text><text x="420" y="135" text-anchor="middle" fill="#334155">скорость ÷9</text></svg>',
+ arm:'<svg viewBox="0 0 520 220" font-family="Arial" font-size="15"><rect x="40" y="185" width="120" height="18" fill="#334155"/><circle cx="100" cy="170" r="14" fill="#facc15" stroke="#0f172a" stroke-width="2"/><path d="M100 170 L180 70 L300 95" stroke="#0369a1" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="180" cy="70" r="12" fill="#facc15" stroke="#0f172a" stroke-width="2"/><circle cx="300" cy="95" r="10" fill="#facc15" stroke="#0f172a" stroke-width="2"/><path d="M300 95 V135 M290 135 l-6 18 M310 135 l6 18" stroke="#ef4444" stroke-width="6" fill="none"/><text x="100" y="150" text-anchor="end">1 основание</text><text x="190" y="155">2 плечо</text><text x="185" y="55">3 локоть</text><text x="315" y="90">4 запястье</text><text x="330" y="150" fill="#b91c1c">захват</text></svg>',
+ circuit:'<svg viewBox="0 0 520 230" font-family="Arial" font-size="16"><path d="M70 60 H220 M300 60 H360 M420 60 H470 V180 H70" stroke="#0f172a" stroke-width="3" fill="none"/><rect x="220" y="45" width="80" height="30" fill="#fff" stroke="#0f172a" stroke-width="3"/><text x="260" y="105" text-anchor="middle">R = 220 Ом</text><path d="M360 40 V80 L420 60 Z" fill="#fecaca" stroke="#0f172a" stroke-width="3"/><path d="M420 40 V80" stroke="#0f172a" stroke-width="3"/><path d="M400 30 l14 -14 M412 36 l14 -14" stroke="#ef4444" stroke-width="3"/><text x="390" y="110" text-anchor="middle">LED (≈2 В)</text><rect x="25" y="50" width="45" height="140" rx="6" fill="#0e7490"/><text x="47" y="45" text-anchor="middle" font-size="13">D13</text><text x="47" y="210" text-anchor="middle" font-size="13">GND</text><text x="47" y="125" text-anchor="middle" fill="#fff" font-size="13" transform="rotate(-90 47 125)">Arduino</text><path d="M120 50 l20 10 l-20 10" fill="#facc15"/><text x="130" y="40" text-anchor="middle" fill="#a16207">I</text><text x="270" y="200" text-anchor="middle" fill="#334155">U = 5 В</text></svg>'
+};
+const CH=[
+{id:1,grade:'2–4 кл.',gcls:'b1',gcol:'#facc15',title:'Первые роботы и простые механизмы',
+ tup:'ТУП «Цифровая грамотность»: 2.5.1.1–2.5.1.2, 2.5.3.1, 3.5.3.1, 4.5.1.1',
+ models:['hub','gears','tilt'],
+ html:'<p class="lead"><b>Робот</b> — это машина, которая сама выполняет задания по программе: она <b>чувствует</b> (датчики), <b>думает</b> (контроллер) и <b>действует</b> (моторы).</p>'+
+ '<div class="goal"><b>Цели урока:</b> объяснять понятие «робот», называть основные элементы образовательного робота, понимать, как мотор и передачи меняют скорость и силу, использовать датчик для управления.</div>'+
+ '<h3>⚙ Как это работает</h3><ol class="steps"><li>Мы составляем программу из блоков на планшете или компьютере.</li><li>Программа по Bluetooth попадает в <b>смарт-хаб</b> — «мозг» робота.</li><li>Хаб подаёт ток на <b>мотор</b> — вал начинает вращаться.</li><li><b>Шестерни</b> или <b>ремень</b> передают вращение дальше и меняют скорость.</li><li><b>Датчик наклона</b> сообщает хабу положение, и программа выбирает действие.</li></ol>'+
+ '<div class="svgbox">'+SVG.hub+'</div><div class="svgcap">Схема: смарт-хаб управляет мотором через порт A</div>'+
+ '<h3>💡 Главные понятия</h3><div class="kcards"><div class="kc"><b>Смарт-хаб</b><span>Блок с батарейками и процессором. Получает и выполняет программу.</span></div><div class="kc"><b>Мотор</b><span>Вращает вал. Мощность «+» и «−» меняет направление.</span></div><div class="kc"><b>Зубчатая передача</b><span>Шестерни крутятся в разные стороны. Маленькая → большая = сила.</span></div><div class="kc"><b>Ремённая передача</b><span>Шкивы крутятся в одну сторону, ремень может проскальзывать.</span></div><div class="kc"><b>Датчик наклона</b><span>Узнаёт положение: ровно, вперёд, назад, влево, вправо.</span></div></div>'+
+ '<h3>📐 Передаточное число</h3><div class="formula"><div class="fx"><i>i</i> = '+F('<i>z</i>₂','<i>z</i>₁')+' = '+F('24','8')+' = 3</div><div class="units"><b>z₁</b> — число зубьев ведущей шестерни (на моторе), <b>z₂</b> — ведомой. Если <b>i &gt; 1</b> — выигрываем в силе (крутится медленнее), если <b>i &lt; 1</b> — в скорости.</div></div>'+
+ '<div class="svgbox">'+SVG.gears+'</div><div class="svgcap">Маленькая шестерня делает 3 оборота, пока большая — только 1</div>'+
+ '<div class="tryit"><b>Попробуй в 3D:</b> переключи «На силу» → «На скорость» → «Ремень» и посмотри, в какую сторону и как быстро крутится ведомое колесо. В модели «Датчик наклона» следи за стрелкой-командой.</div>',
+ test:[['Что делает робот, в отличие от обычной игрушки?',['Сам выполняет задания по программе','Только светится','Работает только от руки','Ничего не делает'],0,'Робот чувствует, «думает» по программе и действует без постоянного управления человеком.'],
+ ['Какая деталь — «мозг» робота WeDo / SPIKE?',['Мотор','Смарт-хаб','Шестерня','Кабель'],1,'Смарт-хаб содержит процессор и выполняет программу.'],
+ ['Маленькая шестерня (8 зубьев) крутит большую (24 зуба). Что мы выигрываем?',['Скорость','Силу','Ничего','Цвет'],1,'i = 24 / 8 = 3 > 1: выигрыш в силе в 3 раза, но скорость в 3 раза меньше.'],
+ ['Как вращаются две сцепленные шестерни?',['В одну сторону','В разные стороны','Не вращаются','Только по часовой'],1,'Зубья толкают друг друга, поэтому направления противоположны. В ремённой передаче — одинаковые.'],
+ ['Что изменится, если поставить мощность мотора −50% вместо +50%?',['Мотор остановится','Мотор закрутится в обратную сторону','Мотор сгорит','Загорится датчик'],1,'Знак мощности задаёт направление вращения вала.'],
+ ['Датчик наклона показал «вперёд». Что обычно делает программа?',['Даёт команду ехать вперёд','Выключает хаб','Меняет батарейки','Ничего'],0,'Программа сравнивает положение датчика и выбирает нужную команду.']]},
+{id:2,grade:'5 кл.',gcls:'b2',gcol:'#ff8c2b',title:'Строение и движение колёсного робота',
+ tup:'ТУП «Информатика» 5 кл.: 5.3.4.1–5.3.4.3 (робот, виды роботов); ЦГ 2.5.2.1–2.5.2.5 (движение, обороты колеса, повороты)',
+ models:['robot','traj'],
+ html:'<p class="lead">Роботы бывают <b>промышленные</b> (сварка, сборка автомобилей), <b>бытовые</b> (робот-пылесос), <b>медицинские</b>, <b>космические</b> (луноходы и марсоходы) и <b>учебные</b>. Мы изучим учебного колёсного робота (EV3 / SPIKE Prime).</p>'+
+ '<div class="goal"><b>Цели урока:</b> описывать устройство колёсного робота, объяснять дифференциальный привод, рассчитывать путь робота по числу оборотов колеса.</div>'+
+ '<h3>🧩 Из чего состоит робот</h3><div class="kcards"><div class="kc"><b>Контроллер</b><span>Процессор, память, экран, кнопки, порты.</span></div><div class="kc"><b>2 больших мотора</b><span>С энкодерами: считают градусы поворота вала.</span></div><div class="kc"><b>Колёса</b><span>Резиновые шины, диаметр D = 5,6 см.</span></div><div class="kc"><b>Кастор</b><span>Шаровая опора — третья точка опоры.</span></div><div class="kc"><b>Шасси</b><span>Рама, которая держит всё вместе.</span></div></div>'+
+ '<div class="svgbox">'+SVG.motor+'</div><div class="svgcap">Блок-схема: контроллер управляет двумя моторами</div>'+
+ '<h3>⚙ Как робот ездит и поворачивает</h3><ol class="steps"><li><b>Прямо:</b> оба мотора крутятся вперёд с одинаковой скоростью.</li><li><b>Поворот одним колесом:</b> одно колесо стоит, другое едет — робот поворачивает вокруг стоящего колеса (большой радиус).</li><li><b>Танковый разворот:</b> колёса крутятся в разные стороны — робот разворачивается на месте.</li><li><b>Разная скорость</b> колёс даёт плавную дугу.</li></ol>'+
+ '<h3>📐 Путь за обороты колеса</h3><div class="formula"><div class="fx"><i>S</i> = <i>n</i> · π · <i>D</i></div><div class="units"><b>S</b> — путь (см), <b>n</b> — число оборотов колеса, <b>π ≈ 3,14</b>, <b>D</b> — диаметр колеса (см). За один оборот колесо проходит длину своей окружности π·D.</div></div>'+
+ '<div class="formula"><div class="fx"><i>v</i> = '+F('<i>S</i>','<i>t</i>')+'</div><div class="units"><b>v</b> — скорость (см/с), <b>t</b> — время движения (с).</div></div>'+
+ '<div class="example"><b>Пример:</b> D = 5,6 см, n = 2. S = 2 · 3,14 · 5,6 ≈ <b>35,2 см</b>. Если робот проехал это за 4 с, то v = 35,2 / 4 ≈ <b>8,8 см/с</b>.</div>'+
+ '<div class="tryit"><b>Попробуй в 3D:</b> в модели «Колёсный робот» сдвинь «Разборку» до 100% и найди все детали. В «Траекториях» меняй манёвр и число оборотов n — сравни следы колёс.</div>',
+ test:[['Какой робот относится к промышленным?',['Робот-пылесос','Робот-сварщик на заводе','Луноход','Игрушечная машинка'],1,'Промышленные роботы работают на производстве: сваривают, собирают, красят.'],
+ ['Зачем у робота шаровая опора (кастор)?',['Для красоты','Третья точка опоры, легко катится в любую сторону','Это датчик','Это аккумулятор'],1,'Кастор не даёт роботу завалиться и не мешает поворотам.'],
+ ['Колесо D = 5 см сделало 4 оборота. Путь S ≈ ?',['20 см','62,8 см','15,7 см','9 см'],1,'S = n·π·D = 4 · 3,14 · 5 = 62,8 см.'],
+ ['Как сделать танковый разворот на месте?',['Оба колеса вперёд','Одно колесо стоит','Колёса крутятся в разные стороны','Выключить моторы'],2,'При встречном вращении центр робота остаётся на месте, а робот вращается.'],
+ ['Робот проехал 60 см за 5 с. Его скорость?',['12 см/с','300 см/с','65 см/с','0,08 см/с'],0,'v = S / t = 60 / 5 = 12 см/с.'],
+ ['Что измеряет энкодер внутри мотора?',['Температуру','Угол поворота вала (градусы, обороты)','Цвет','Расстояние до стены'],1,'Энкодер считает градусы, поэтому робот может проехать точное число оборотов.']]},
+{id:3,grade:'6 кл.',gcls:'b3',gcol:'#38bdf8',title:'Датчики и навигация: линия и препятствия',
+ tup:'ТУП: 5.3.3.3 (датчик цвета), 5.3.3.4 (ультразвук), ЦГ 4.5.3.1–4.5.3.2, 2.5.3.1 (касание) — закрепление и проекты',
+ models:['us','line','touch'],
+ html:'<p class="lead">Датчики — это «органы чувств» робота. Они превращают свет, звук или нажатие в <b>числа</b>, которые программа сравнивает с порогом и принимает решения.</p>'+
+ '<div class="goal"><b>Цели урока:</b> объяснять принцип работы ультразвукового датчика, датчика цвета и датчика касания; использовать их для обнаружения препятствий и движения по линии.</div>'+
+ '<div class="svgbox">'+SVG.sensors+'</div><div class="svgcap">Условные изображения датчиков: ультразвук, цвет/свет, касание</div>'+
+ '<h3>🔊 Ультразвуковой датчик</h3><ol class="steps"><li>Излучатель посылает короткий импульс ультразвука (40 кГц).</li><li>Звук долетает до препятствия и отражается.</li><li>Приёмник ловит эхо, датчик измеряет время t «туда и обратно».</li><li>Расстояние = скорость звука × время ÷ 2.</li></ol>'+
+ '<div class="formula"><div class="fx"><i>s</i> = '+F('<i>v</i> · <i>t</i>','2')+'</div><div class="units"><b>s</b> — расстояние (м), <b>v</b> ≈ 343 м/с — скорость звука в воздухе, <b>t</b> — время эха (с). Делим на 2, потому что звук прошёл путь дважды.</div></div>'+
+ '<div class="example"><b>Пример:</b> t = 0,002 с → s = 343 · 0,002 / 2 ≈ <b>0,34 м = 34 см</b>.</div>'+
+ '<h3>🎨 Датчик цвета и езда по линии</h3><div class="kcards"><div class="kc"><b>Белый</b><span>отражает ≈ 70% света</span></div><div class="kc"><b>Чёрный</b><span>отражает ≈ 5–10%</span></div><div class="kc"><b>Порог</b><span>(белый + чёрный) / 2 ≈ 38%</span></div></div>'+
+ '<div class="formula"><div class="fx">порог = '+F('белый + чёрный','2')+' = '+F('70 + 6','2')+' = 38%</div><div class="units">Если отражение <b>меньше</b> порога — датчик над линией, робот подруливает наружу; если <b>больше</b> — над белым, робот подруливает к линии. Так он едет «зигзагом» по краю.</div></div>'+
+ '<h3>✋ Датчик касания</h3><p>Обычная кнопка: <b>1</b> — нажат, <b>0</b> — отпущен. Бампер на пружинах расширяет зону касания. Алгоритм: <b>ехать → если касание = 1 → назад → повернуть → ехать дальше</b>.</p>'+
+ '<div class="tryit"><b>Попробуй в 3D:</b> двигай стену ползунком и смотри, как меняется время эха; в «Езде по линии» измени порог и проследи за моторами.</div>',
+ test:[['Почему в формуле s = v·t/2 делят на 2?',['Так проще','Звук прошёл путь до препятствия и обратно','Датчиков два','Скорость звука двойная'],1,'Время t — это путь туда и обратно, а расстояние — только «туда».'],
+ ['Эхо вернулось через 0,004 с (v = 343 м/с). Расстояние ≈ ?',['1,37 м','0,69 м','343 м','0,004 м'],1,'s = 343 · 0,004 / 2 = 0,686 м ≈ 69 см.'],
+ ['Белый — 70%, чёрный — 8%. Порог для езды по линии?',['78%','39%','62%','8%'],1,'(70 + 8) / 2 = 39%.'],
+ ['Датчик цвета показывает 9%. Над чем он находится?',['Над белым полем','Над чёрной линией','Над стеной','Над водой'],1,'Чёрная поверхность поглощает свет, отражение мало.'],
+ ['Какие значения выдаёт датчик касания?',['От 0 до 100','0 или 1 (отпущен/нажат)','Расстояние в см','Цвет'],1,'Датчик касания — логический (двоичный) датчик.'],
+ ['Что лучше использовать, чтобы остановиться за 20 см ДО стены, не касаясь её?',['Датчик касания','Ультразвуковой датчик','Датчик наклона','Кнопку питания'],1,'Ультразвук измеряет расстояние без контакта.']]},
+{id:4,grade:'7 кл.',gcls:'b4',gcol:'#a78bfa',title:'Гироскоп, редукторы и соревнования',
+ tup:'ТУП «Информатика»: 5.3.4.4 (принцип гироскопического датчика), 5.3.3.1–5.3.3.2 (наклон и поворот на заданный угол); ЦГ 4 кл. «кегельринг» — углубление',
+ models:['gyro','sumo'],
+ html:'<p class="lead">На соревнованиях (робо-сумо, кегельринг, линия) побеждает робот, который поворачивает <b>точно</b> и толкает <b>сильно</b>. Для точности нужен <b>гироскоп</b>, для силы — <b>редуктор</b>.</p>'+
+ '<div class="goal"><b>Цели урока:</b> объяснять принцип работы гироскопического датчика, программировать поворот на заданный угол, рассчитывать передаточное число редуктора.</div>'+
+ '<h3>🧭 Гироскопический датчик</h3><ol class="steps"><li>Датчик постоянно измеряет угловую скорость (°/с) вокруг вертикальной оси.</li><li>Контроллер складывает её по времени и получает <b>угол поворота</b>.</li><li>Программа крутит моторы, пока угол меньше цели, и замедляется у цели.</li><li>Угол достигнут — <b>стоп</b>. Это обратная связь.</li></ol>'+
+ '<div class="svgbox">'+SVG.gyro+'</div><div class="svgcap">Поворот с гироскопом: сравниваем текущий угол с целевым</div>'+
+ '<div class="formula"><div class="fx">φ = ω · <i>t</i></div><div class="units"><b>φ</b> — угол (°), <b>ω</b> — угловая скорость (°/с), <b>t</b> — время (с). Пример: 45 °/с · 2 с = 90°.</div></div>'+
+ '<h3>⚙ Редуктор: сила или скорость</h3><div class="formula"><div class="fx"><i>i</i> = '+F('<i>z</i>₂','<i>z</i>₁')+' = '+F('<i>n</i>₁','<i>n</i>₂')+'</div><div class="units"><b>z₁, z₂</b> — зубья ведущей и ведомой шестерни, <b>n₁, n₂</b> — их частоты вращения (об/мин). Во сколько раз уменьшаем скорость — во столько же раз (без учёта трения) увеличиваем крутящий момент.</div></div>'+
+ '<div class="svgbox">'+SVG.gearbox+'</div><div class="svgcap">Двухступенчатый редуктор: общее i = i₁ · i₂</div>'+
+ '<div class="example"><b>Пример:</b> мотор 270 об/мин, редуктор 10→30 и 10→30: i = 3·3 = 9, колесо крутится 270 / 9 = <b>30 об/мин</b>, но толкает в 9 раз сильнее.</div>'+
+ '<h3>🏆 Соревнования</h3><div class="kcards"><div class="kc"><b>Робо-сумо</b><span>Вытолкнуть соперника из круга. Нужны сила, низкий центр тяжести, клин.</span></div><div class="kc"><b>Кегельринг</b><span>Найти ультразвуком и вытолкнуть кегли из круга, не выехав за линию.</span></div><div class="kc"><b>Линия</b><span>Быстро проехать трассу по чёрной линии.</span></div></div>'+
+ '<div class="tryit"><b>Попробуй в 3D:</b> выбери угол 90°, 180° или 270° и посмотри, как робот замедляется перед целью. В модели «Сумо» сравни режимы редуктора.</div>',
+ test:[['Что измеряет гироскопический датчик?',['Расстояние','Угол поворота и угловую скорость','Освещённость','Температуру'],1,'Гироскоп чувствует вращение робота.'],
+ ['Почему робот замедляется перед целевым углом?',['Садится батарея','Чтобы не «проскочить» цель по инерции','Так задумано для красоты','Гироскоп сломался'],1,'Замедление уменьшает ошибку из-за инерции — поворот точнее.'],
+ ['z₁ = 12, z₂ = 36. Передаточное число i?',['3','1/3','48','24'],0,'i = z₂ / z₁ = 36 / 12 = 3.'],
+ ['Мотор 300 об/мин, i = 5. Скорость колеса?',['1500 об/мин','60 об/мин','305 об/мин','295 об/мин'],1,'n₂ = n₁ / i = 300 / 5 = 60 об/мин.'],
+ ['Какой редуктор лучше для робота-сумоиста?',['На скорость (i < 1)','На силу (i > 1)','Без разницы','Ремённый с проскальзыванием'],1,'В сумо важен большой крутящий момент, чтобы вытолкнуть соперника.'],
+ ['Угловая скорость 60 °/с. Сколько секунд нужно на поворот 180°?',['3 с','120 с','0,33 с','240 с'],0,'t = φ / ω = 180 / 60 = 3 с.']]},
+{id:5,grade:'8–9 кл.',gcls:'b5',gcol:'#34d399',title:'3D-манипулятор и электроника Arduino',
+ tup:'Расширение ТУП для 8–9 кл. (кружок / элективный курс): межпредметная связь с физикой 8 кл. (закон Ома) и программированием',
+ models:['arm','ard'],
+ html:'<p class="lead"><b>Манипулятор</b> — «механическая рука» робота. На заводах манипуляторы сваривают кузова, упаковывают товары и собирают электронику. Чтобы им управлять, нужна <b>электроника</b>: контроллер, датчики, приводы.</p>'+
+ '<div class="goal"><b>Цели урока:</b> объяснять понятие «степень свободы», описывать устройство платы Arduino, собирать цепь со светодиодом и рассчитывать резистор по закону Ома.</div>'+
+ '<h3>🦾 Степени свободы</h3><p><b>Степень свободы</b> — независимое движение звена (поворот в суставе). У нашей руки 4 степени свободы: основание, плечо, локоть, запястье + захват.</p><div class="svgbox">'+SVG.arm+'</div><div class="svgcap">Кинематическая схема манипулятора с 4 степенями свободы</div>'+
+ '<ol class="steps"><li>Подвести руку к предмету (основание + плечо + локоть).</li><li>Развернуть захват запястьем (сверху).</li><li>Сжать пальцы захвата.</li><li>Перенести и разжать в точке Б.</li></ol>'+
+ '<h3>🔌 Arduino UNO</h3><div class="kcards"><div class="kc"><b>ATmega328P</b><span>Микроконтроллер, 16 МГц, 32 КБ памяти.</span></div><div class="kc"><b>Пины D0–D13</b><span>Цифровые: HIGH = 5 В, LOW = 0 В.</span></div><div class="kc"><b>A0–A5</b><span>Аналоговые входы для датчиков.</span></div><div class="kc"><b>Макетная плата</b><span>Сборка цепи без пайки.</span></div><div class="kc"><b>Сервопривод</b><span>Поворот на угол 0–180°: servo.write(90).</span></div></div>'+
+ '<h3>⚡ Закон Ома и расчёт резистора</h3><div class="formula"><div class="fx"><i>I</i> = '+F('<i>U</i>','<i>R</i>')+'</div><div class="units"><b>I</b> — сила тока (А), <b>U</b> — напряжение (В), <b>R</b> — сопротивление (Ом). 1 мА = 0,001 А.</div></div>'+
+ '<div class="formula"><div class="fx"><i>R</i> = '+F('<i>U</i> − <i>U</i><sub>LED</sub>','<i>I</i>')+'</div><div class="units"><b>U<sub>LED</sub></b> ≈ 2 В — падение напряжения на красном светодиоде, <b>I</b> ≈ 10–20 мА — безопасный ток.</div></div>'+
+ '<div class="example"><b>Пример:</b> U = 5 В, I = 0,015 А: R = (5 − 2) / 0,015 = <b>200 Ом</b> → берём ближайший стандартный <b>220 Ом</b>.</div>'+
+ '<div class="svgbox">'+SVG.circuit+'</div><div class="svgcap">Принципиальная схема: D13 → резистор → светодиод → GND</div>'+
+ '<div class="example" style="font-family:Consolas,monospace;font-size:.88rem;white-space:pre-line"><b>Скетч:</b>\n#include &lt;Servo.h&gt;\nServo s;\nvoid setup(){ pinMode(13, OUTPUT); s.attach(9); }\nvoid loop(){ digitalWrite(13, HIGH); s.write(180); delay(1000);\n            digitalWrite(13, LOW);  s.write(0);   delay(1000); }</div>'+
+ '<div class="tryit"><b>Попробуй в 3D:</b> подвигай суставы руки ползунками и запусти «Демо-цикл». В модели Arduino уменьши R до 100 Ом при 9 В — что покажет индикатор тока?</div>',
+ test:[['Что такое степень свободы манипулятора?',['Цвет робота','Независимое движение (поворот) звена','Скорость мотора','Число проводов'],1,'Каждый независимый сустав добавляет одну степень свободы.'],
+ ['Какой сустав поворачивает всю руку вокруг вертикальной оси?',['Запястье','Локоть','Основание','Захват'],2,'Основание вращает руку по горизонтали.'],
+ ['U = 5 В, R = 250 Ом. Сила тока (без светодиода)?',['20 мА','1250 мА','50 мА','2 мА'],0,'I = U / R = 5 / 250 = 0,02 А = 20 мА.'],
+ ['U = 5 В, U_LED = 2 В, I = 0,01 А. Какой резистор нужен?',['500 Ом','300 Ом','700 Ом','30 Ом'],1,'R = (5 − 2) / 0,01 = 300 Ом.'],
+ ['Зачем в цепи со светодиодом резистор?',['Чтобы светодиод светился ярче','Ограничить ток, чтобы светодиод не сгорел','Для красоты','Чтобы хранить программу'],1,'Без резистора ток слишком велик, и светодиод перегреется.'],
+ ['Какая команда поворачивает сервопривод на 90°?',['digitalWrite(90)','s.write(90)','delay(90)','pinMode(90)'],1,'Метод write() библиотеки Servo задаёт угол 0–180°.']]}
+];
+
+/* ===================== APP ===================== */
+const $=s=>document.querySelector(s),KEY='robo3d_progress_v1';
+let PR;try{PR=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){PR={}}PR.seen=PR.seen||{};PR.ans=PR.ans||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(PR))}catch(e){}};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
+function chProg(c){const ms=c.models.filter(m=>PR.seen[m]).length,qs=c.test.filter((q,i)=>PR.ans[c.id+'_'+i]!==undefined).length,ok=c.test.filter((q,i)=>PR.ans[c.id+'_'+i]===q[2]).length;return{p:Math.round((ms+qs)/(c.models.length+c.test.length)*100),ms,qs,ok}}
+/* ---------- TOC ---------- */
+let filt='all';
+function renderToc(){const tabs=[['all','Все классы'],['2–4 кл.','2–4 кл.'],['5 кл.','5 кл.'],['6 кл.','6 кл.'],['7 кл.','7 кл.'],['8–9 кл.','8–9 кл.']];
+ $('#tabs').innerHTML=tabs.map(t=>'<button class="tab'+(filt===t[0]?' on':'')+'" data-f="'+t[0]+'">'+t[1]+'</button>').join('');
+ $('#cards').innerHTML=CH.filter(c=>filt==='all'||c.grade===filt).map(c=>{const p=chProg(c);return '<div class="ccard" data-ch="'+c.id+'"><span class="num">'+c.id+'</span><span class="badge '+c.gcls+'">'+c.grade+'</span><h3>Глава '+c.id+'. '+c.title+'</h3><div class="models">'+c.models.map(m=>'<span>'+(PR.seen[m]?'✔ ':'')+MODELS[m].name+'</span>').join('')+'</div><div class="tup">'+c.tup+'</div><div class="prog"><i style="width:'+p.p+'%"></i></div><div class="progtxt"><span>Прогресс: '+p.p+'%</span><span>Тест: '+p.ok+'/'+c.test.length+'</span></div></div>'}).join('');}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){filt=b.dataset.f;renderToc()}});
+$('#cards').addEventListener('click',e=>{const c=e.target.closest('.ccard');if(c)openCh(+c.dataset.ch)});
+$('#startBtn').onclick=()=>{renderToc();show('toc')};$('#toCover').onclick=()=>show('cover');$('#toToc').onclick=()=>{renderToc();show('toc')};
+$('#resetProg').onclick=()=>{if(confirm('Сбросить прогресс всех глав?')){PR={seen:{},ans:{}};save();renderToc();toast('Прогресс сброшен')}};
+if(PR.last){$('#contBtn').style.display='';$('#contBtn').textContent='↻ Продолжить: глава '+PR.last;$('#contBtn').onclick=()=>openCh(PR.last)}
+/* ---------- Engine & state ---------- */
+let E=null;try{E=new Engine($('#gl'));if(!E.ok)E=null}catch(err){console.warn(err);E=null}
+if(!E)$('#noGL').style.display='flex';
+const ST={};let cur=null,curM=null,C={},playing=true,lastT=performance.now(),active=false;
+function mstate(k){if(!ST[k]){const s={t:0};for(const c of MODELS[k].controls)s[c.id]=c.value;ST[k]=s}return ST[k]}
+function openCh(id){cur=CH.find(c=>c.id===id);PR.last=id;save();show('chapter');active=true;
+ $('#chTitle').innerHTML='<small>Глава '+id+'</small>'+cur.title;const b=$('#chBadge');b.textContent=cur.grade;b.style.color=cur.gcol;b.style.borderColor=cur.gcol;
+ $('#prevCh').disabled=id===1;$('#nextCh').disabled=id===CH.length;$('#prevCh').style.opacity=id===1?.4:1;$('#nextCh').style.opacity=id===CH.length?.4:1;
+ $('#chips').innerHTML=cur.models.map((m,i)=>'<button class="chip" data-m="'+m+'">'+(i+1)+'. '+MODELS[m].name+'</button>').join('');
+ renderLesson();loadModel(cur.models[0]);$('#lesson').scrollTop=0}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)loadModel(b.dataset.m)});
+$('#prevCh').onclick=()=>{if(cur.id>1)openCh(cur.id-1)};$('#nextCh').onclick=()=>{if(cur.id<CH.length)openCh(cur.id+1)};
+function loadModel(k,keepCam){curM=k;const M=MODELS[k],S=mstate(k);PR.seen[k]=1;save();
+ document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.m===k));
+ C={};$('#exR').value=0;$('#exO').textContent='0%';if(E){E.clear();E.explode=0;M.build(E,S,C);E.floorY=0;if(!keepCam)resetCam()}
+ $('#partCard').classList.remove('on');$('#partsList').classList.remove('on');
+ renderCtrls();renderParts();playing=true;S.playing=k==='arm'?false:true;if(k==='arm'){S.demo=false;playing=false}setPlay();}
+function resetCam(){const c=MODELS[curM].cam;if(!E)return;const portrait=E.cw&&E.cw<E.ch;E.camGoal={yaw:c.yaw,pitch:c.pitch,dist:c.dist*(portrait?1.1:1),target:c.target.slice()}}
+$('#resetView').onclick=resetCam;
+function setPlay(){const M=MODELS[curM],S=mstate(curM);$('#playBtn').innerHTML=playing?'⏸ Пауза':(M.playLabel||'▶ Запустить')}
+$('#playBtn').onclick=()=>{playing=!playing;const S=mstate(curM);if(curM==='arm'){S.demo=playing;S.playing=playing}setPlay()};
+$('#procR').addEventListener('input',e=>{const S=mstate(curM),P=MODELS[curM].period;S.t=(+e.target.value/1000)*P*.999;if(curM==='arm'){S.demo=true}playing=false;setPlay();$('#procO').textContent=Math.round(e.target.value/10)+'%'});
+$('#exR').addEventListener('input',e=>{if(E)E.explode=+e.target.value/100;$('#exO').textContent=e.target.value+'%'});
+function renderCtrls(){const M=MODELS[curM],S=mstate(curM);let h='';for(const c of M.controls){if(c.type==='range')h+='<div class="ctl"><label for="c_'+c.id+'">'+c.label+'</label><input type="range" id="c_'+c.id+'" data-id="'+c.id+'" min="'+c.min+'" max="'+c.max+'" step="'+c.step+'" value="'+S[c.id]+'"><output id="o_'+c.id+'">'+c.fmt(S[c.id])+'</output></div>';
+  else h+='<div class="segwrap"><span>'+c.label+':</span><div class="seg" data-id="'+c.id+'">'+c.options.map(o=>'<button data-v="'+o[0]+'" class="'+(S[c.id]===o[0]?'on':'')+'">'+o[1]+'</button>').join('')+'</div></div>'}
+ $('#modelCtrls').innerHTML=h}
+$('#modelCtrls').addEventListener('input',e=>{const id=e.target.dataset.id;if(!id)return;const M=MODELS[curM],S=mstate(curM),c=M.controls.find(c=>c.id===id);S[id]=+e.target.value;$('#o_'+id).textContent=c.fmt(S[id]);if(c.manual){S.demo=false;S.playing=false;playing=false;setPlay()}});
+$('#modelCtrls').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const id=b.parentNode.dataset.id,M=MODELS[curM],S=mstate(curM),c=M.controls.find(c=>c.id===id);S[id]=b.dataset.v;if(c.rebuild)loadModel(curM,true);else renderCtrls()});
+function renderParts(){if(!E){$('#partsList').innerHTML='';return}$('#partsList').innerHTML='<div class="ph">Детали модели — нажми, чтобы выделить</div>'+E.parts.map((p,i)=>'<button data-p="'+i+'">'+(i+1)+'. '+p.name+'</button>').join('')}
+$('#partsBtn').onclick=()=>$('#partsList').classList.toggle('on');
+$('#partsList').addEventListener('click',e=>{const b=e.target.closest('button');if(b){selectPart(+b.dataset.p,true);if(innerWidth<860)$('#partsList').classList.remove('on')}});
+function selectPart(i,focus){if(!E)return;E.sel=i;const pc=$('#partCard');if(i<0){pc.classList.remove('on');return}const p=E.parts[i];$('#pcName').textContent=p.name;$('#pcDesc').textContent=p.desc;pc.classList.add('on');pc.classList.remove('min');document.querySelectorAll('#partsList button').forEach(b=>b.classList.toggle('on',+b.dataset.p===i));if(focus)focusPart(i)}
+function focusPart(i){const c=E.partCenter(i);if(!c)return;E.camGoal={yaw:E.cam.yaw,pitch:E.cam.pitch,dist:clamp(c.r*4.5+2.5,3,E.cam.dist),target:c.c}}
+$('#pcClose').onclick=()=>{selectPart(-1)};$('#pcMin').onclick=()=>$('#partCard').classList.toggle('min');
+$('#ctrlToggle').onclick=()=>{const p=$('#ctrlPanel');p.classList.toggle('closed');$('#ctrlToggle').textContent=p.classList.contains('closed')?'⚙ Управление моделью ▸':'⚙ Управление моделью ▾'};
+$('#readout').addEventListener('click',e=>{if(e.target.closest('.rhead'))$('#readout').classList.toggle('closed')});
+/* ---------- Lesson & test ---------- */
+function renderLesson(){const c=cur;let h='<span class="badge '+c.gcls+'">'+c.grade+'</span><h2>Глава '+c.id+'. '+c.title+'</h2><div class="tup" style="margin-bottom:.6em">📘 '+c.tup+'</div>'+c.html;
+ h+='<div class="test"><h3>📝 Тест главы <span class="score" id="score"></span></h3>';
+ c.test.forEach((q,i)=>{const a=PR.ans[c.id+'_'+i];const ord=q[1].map((t,k)=>k);for(let k=ord.length-1;k>0;k--){const j=(i*7+k*3+c.id)%(k+1);[ord[k],ord[j]]=[ord[j],ord[k]]}
+  h+='<div class="q'+(a!==undefined?' done':'')+'" data-q="'+i+'"><div class="qt"><small>'+(i+1)+'.</small>'+q[0]+'</div><div class="opts">'+ord.map((k,n)=>'<button class="opt'+(a!==undefined?(k===q[2]?' ok':(k===a?' bad':'')):'')+'" data-k="'+k+'"'+(a!==undefined?' disabled':'')+'>'+'АБВГ'[n]+') '+q[1][k]+'</button>').join('')+'</div><div class="expl">'+(a!==undefined?(a===q[2]?'✅ Верно! ':'❌ Неверно. '):'')+q[3]+'</div></div>'});
+ h+='<button class="btn sm" id="retest">↻ Пройти тест заново</button></div>';
+ h+='<div class="navrow">'+(c.id>1?'<button class="btn" data-go="'+(c.id-1)+'">◀ Глава '+(c.id-1)+'</button>':'<span></span>')+'<button class="btn" data-go="toc">☰ Оглавление</button>'+(c.id<CH.length?'<button class="btn pri" data-go="'+(c.id+1)+'">Глава '+(c.id+1)+' ▶</button>':'<span></span>')+'</div><div class="author">Учебник «Робототехника 3D: от первых механизмов до Arduino» · Автор: <b>Ахриева Малика Ю.</b></div>';
+ $('#lesson').innerHTML=h;upScore()}
+function upScore(){const p=chProg(cur);const s=$('#score');if(s)s.textContent='Счёт: '+p.ok+' / '+cur.test.length}
+$('#lesson').addEventListener('click',e=>{const o=e.target.closest('.opt');if(o&&!o.disabled){const qd=o.closest('.q'),i=+qd.dataset.q,q=cur.test[i],k=+o.dataset.k;PR.ans[cur.id+'_'+i]=k;save();qd.classList.add('done');qd.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const kk=+b.dataset.k;if(kk===q[2])b.classList.add('ok');else if(kk===k)b.classList.add('bad')});qd.querySelector('.expl').textContent=(k===q[2]?'✅ Верно! ':'❌ Неверно. ')+q[3];upScore();const p=chProg(cur);if(p.qs===cur.test.length)toast('Тест завершён: '+p.ok+' из '+cur.test.length+(p.ok===cur.test.length?' 🏆':''));return}
+ const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='toc'){renderToc();show('toc')}else openCh(+g.dataset.go);return}
+ if(e.target.id==='retest'){cur.test.forEach((q,i)=>delete PR.ans[cur.id+'_'+i]);save();renderLesson()}});
+/* ---------- Input ---------- */
+(function(){const cv=$('#gl');if(!E)return;const P=new Map();let mode=null,last=null,down=null,lastTap=0,lastTapXY=[0,0],pinch=null;
+ const xy=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ cv.addEventListener('contextmenu',e=>e.preventDefault());
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);P.set(e.pointerId,xy(e));E.camGoal=null;cv.classList.add('drag');
+  if(P.size===1){mode=(e.button===2||e.shiftKey)?'pan':'rot';last=xy(e);down={p:xy(e),t:performance.now()}}else if(P.size===2){const [a,b]=[...P.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),m:[(a[0]+b[0])/2,(a[1]+b[1])/2]};mode='pinch';down=null}});
+ cv.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const p=xy(e);P.set(e.pointerId,p);const c=E.cam;
+  if(mode==='pinch'&&P.size>=2){const [a,b]=[...P.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(pinch.d>0){c.dist=clamp(c.dist*pinch.d/d,2,40)}pan(m[0]-pinch.m[0],m[1]-pinch.m[1]);pinch={d,m};return}
+  if(!last)return;const dx=p[0]-last[0],dy=p[1]-last[1];last=p;if(down&&Math.hypot(p[0]-down.p[0],p[1]-down.p[1])>6)down.moved=true;
+  if(mode==='rot'){c.yaw-=dx*.008;c.pitch=clamp(c.pitch+dy*.006,-.15,1.45)}else if(mode==='pan')pan(dx,dy)});
+ function pan(dx,dy){const c=E.cam,f=c.dist*Math.tan(E.fov/2)*2/E.ch;const r=[Math.cos(c.yaw),0,-Math.sin(c.yaw)],u=[-Math.sin(c.pitch)*Math.sin(c.yaw),Math.cos(c.pitch),-Math.sin(c.pitch)*Math.cos(c.yaw)];c.target=V.add(c.target,V.add(V.sc(r,-dx*f),V.sc(u,dy*f)))}
+ const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);cv.classList.remove('drag');
+  if(down&&!down.moved&&performance.now()-down.t<400&&P.size===0){const p=xy(e),now=performance.now();const id=E.pickAt(p[0],p[1]);
+   if(now-lastTap<380&&Math.hypot(p[0]-lastTapXY[0],p[1]-lastTapXY[1])<30){if(id>=0){selectPart(id,true)}lastTap=0}else{selectPart(id,false);lastTap=now;lastTapXY=p}}
+  if(P.size===1){mode='rot';last=[...P.values()][0]}else if(P.size===0){mode=null;last=null}down=null};
+ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('wheel',e=>{e.preventDefault();E.camGoal=null;const c=E.cam,k=Math.exp(e.deltaY*.0012),nd=clamp(c.dist*k,2,40);const p=xy(e);const r=E.ray(p[0],p[1]);const fw=V.norm(V.sub(c.target,E.eye));const den=V.dot(r.d,fw);if(Math.abs(den)>1e-4){const t=V.dot(V.sub(c.target,r.o),fw)/den;const hit=V.add(r.o,V.sc(r.d,t));c.target=V.lerp(c.target,hit,1-nd/c.dist)}c.dist=nd},{passive:false});
+ cv.addEventListener('dblclick',e=>e.preventDefault());})();
+/* ---------- Loop ---------- */
+let lastRO=0;
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-lastT)/1000);lastT=now;if(!active||!$('#chapter').classList.contains('on')||!curM||document.hidden)return;
+ const M=MODELS[curM],S=mstate(curM);if(playing)S.t+=dt;const ph=(S.t%M.period)/M.period;S.playing=playing&&(curM!=='arm'||S.demo);
+ if(E){E.time=now/1000;if(E.camGoal){const g=E.camGoal,c=E.cam,k=1-Math.pow(.001,dt);let dy=g.yaw-c.yaw;dy=((dy+Math.PI)%TAU+TAU)%TAU-Math.PI;c.yaw+=dy*k;c.pitch+=(g.pitch-c.pitch)*k;c.dist+=(g.dist-c.dist)*k;c.target=V.lerp(c.target,g.target,k);if(Math.abs(g.dist-c.dist)<.01&&V.len(V.sub(g.target,c.target))<.01)E.camGoal=null}
+  E.frame++;M.update(E,S,C,playing?dt:0,ph);E.draw(false);
+  // adaptive quality
+  E.ft.push(dt);if(!window.__lockQ&&E.ft.length>40){const avg=E.ft.reduce((a,b)=>a+b)/E.ft.length;E.ft=[];if(avg>1/28&&E.q>.6){E.q=Math.max(.6,E.q*.85)}else if(avg<1/50&&E.q<E.dpr){E.q=Math.min(E.dpr,E.q*1.1)}}
+  const L=M.labels?M.labels(S,C):[];const lb=$('#labels');if(lb.children.length!==L.length)lb.innerHTML=L.map(()=>'<div class="lbl"></div>').join('');L.forEach((l,i)=>{const el=lb.children[i],p=E.project(l.p);if(!p){el.style.display='none';return}el.style.display='';el.style.left=p[0]+'px';el.style.top=p[1]+'px';el.textContent=l.t;el.className='lbl'+(l.c?' '+l.c:'')})}
+ if(S._sync){S._sync=false;for(const id of ['j0','j1','j2','j3','cl']){const i=$('#c_'+id);if(i){i.value=S[id];$('#o_'+id).textContent=MODELS.arm.controls.find(c=>c.id===id).fmt(S[id])}}}
+ if(now-lastRO>120){lastRO=now;const ro=$('#readout'),closed=ro.classList.contains('closed');ro.innerHTML=M.readout?M.readout(S,C):'';$('#procR').value=Math.round(ph*1000);$('#procO').textContent=Math.round(ph*100)+'%'}}
+requestAnimationFrame(frame);
+if(matchMedia('(max-width:860px)').matches){$('#readout').classList.add('closed')}
+/* cover deco */
+$('#coverCanvasHolder').innerHTML='<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%"><defs><radialGradient id="cg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#1f3b78" stop-opacity=".9"/><stop offset="1" stop-color="#0b132b" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="800" fill="url(#cg)"/>'+
+ [[110,150,70,10,'#ff8c2b'],[1080,180,90,14,'#38bdf8'],[160,650,60,9,'#38bdf8'],[1050,640,75,12,'#facc15']].map(([x,y,r,z,c],k)=>{let d='';for(let i=0;i<z*2;i++){const a=i/(z*2)*Math.PI*2,R=i%2?r:r*1.18;d+=(i?'L':'M')+(x+Math.cos(a)*R).toFixed(1)+' '+(y+Math.sin(a)*R).toFixed(1)}return '<g opacity=".28"><path d="'+d+'Z" fill="none" stroke="'+c+'" stroke-width="5"><animateTransform attributeName="transform" type="rotate" from="0 '+x+' '+y+'" to="'+(k%2?-360:360)+' '+x+' '+y+'" dur="'+(14+k*4)+'s" repeatCount="indefinite"/></path><circle cx="'+x+'" cy="'+y+'" r="'+r*.3+'" fill="none" stroke="'+c+'" stroke-width="4"/></g>'}).join('')+
+ '<g stroke="#38bdf8" stroke-opacity=".18" fill="none" stroke-width="2"><path d="M0 420 H260 L300 380 H420"/><path d="M1200 380 H940 L900 420 H780"/><path d="M600 800 V700 L640 660"/></g></svg>';
+window.__APP={openCh,loadModel,selectPart,get E(){return E},MODELS,CH,mstate};
+
+</script>
+</body>
+</html>
