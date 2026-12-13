@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b132b">
-<title>Робототехника 3D: от первых механизмов до Arduino — Ахриева Малика Ю.</title>
-<meta name="description" content="Единый интерактивный 3D-учебник по робототехнике для 2–9 классов по программе РК. Автор: Ахриева Малика Ю.">
+<title>Робототехника 3D: от первых механизмов до Arduino — Сагидуллина Надежда Юрьевна</title>
+<meta name="description" content="Единый интерактивный 3D-учебник по робототехнике для 2–9 классов по программе РК. Автор: Сагидуллина Надежда Юрьевна">
 <style>
 :root{--bg:#0b132b;--bg2:#131f3d;--card:#16234a;--card2:#1c2b57;--line:rgba(148,178,255,.18);--txt:#eef3ff;--mut:#a9b8dd;--or:#ff8c2b;--cy:#38bdf8;--ye:#facc15;--gr:#34d399;--rd:#f87171;--r:16px;
 --fs:clamp(16px,0.55vw + 11px,20px)}
@@ -219,7 +219,7 @@ input.ex::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--o
    <button class="btn" id="contBtn" style="display:none">↻ Продолжить</button>
   </div>
   <div class="cover-feats"><span>5 глав</span><span>12 интерактивных 3D-моделей</span><span>30 вопросов с пояснениями</span><span>Работает без интернета</span></div>
-  <div class="cover-foot author">Автор: <b>Ахриева Малика Ю.</b></div>
+  <div class="cover-foot author">Автор: <b>Сагидуллина Надежда Юрьевна</b></div>
  </div>
 </div>
 <!-- ============ TOC ============ -->
@@ -231,7 +231,7 @@ input.ex::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--o
   </div>
   <div class="tabs" id="tabs"></div>
   <div class="cards" id="cards"></div>
-  <div class="toc-foot"><span class="author">© Автор учебника: <b>Ахриева Малика Ю.</b> · «Робототехника 3D: от первых механизмов до Arduino»</span><button class="btn sm" id="resetProg">Сбросить прогресс</button></div>
+  <div class="toc-foot"><span class="author">© Автор учебника: <b>Сагидуллина Надежда Юрьевна</b> · «Робототехника 3D: от первых механизмов до Arduino»</span><button class="btn sm" id="resetProg">Сбросить прогресс</button></div>
  </div>
 </div>
 <!-- ============ CHAPTER ============ -->
@@ -242,7 +242,7 @@ input.ex::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--o
   <div class="ttl" id="chTitle"></div>
   <button class="btn sm" id="prevCh" title="Предыдущая глава">◀</button>
   <button class="btn sm" id="nextCh" title="Следующая глава">▶</button>
-  <span class="author">Ахриева Малика Ю.</span>
+  <span class="author">Сагидуллина Надежда Юрьевна</span>
  </header>
  <div class="chmain">
   <section class="stagewrap">
@@ -898,7 +898,7 @@ function renderLesson(){const c=cur;let h='<span class="badge '+c.gcls+'">'+c.gr
  c.test.forEach((q,i)=>{const a=PR.ans[c.id+'_'+i];const ord=q[1].map((t,k)=>k);for(let k=ord.length-1;k>0;k--){const j=(i*7+k*3+c.id)%(k+1);[ord[k],ord[j]]=[ord[j],ord[k]]}
   h+='<div class="q'+(a!==undefined?' done':'')+'" data-q="'+i+'"><div class="qt"><small>'+(i+1)+'.</small>'+q[0]+'</div><div class="opts">'+ord.map((k,n)=>'<button class="opt'+(a!==undefined?(k===q[2]?' ok':(k===a?' bad':'')):'')+'" data-k="'+k+'"'+(a!==undefined?' disabled':'')+'>'+'АБВГ'[n]+') '+q[1][k]+'</button>').join('')+'</div><div class="expl">'+(a!==undefined?(a===q[2]?'✅ Верно! ':'❌ Неверно. '):'')+q[3]+'</div></div>'});
  h+='<button class="btn sm" id="retest">↻ Пройти тест заново</button></div>';
- h+='<div class="navrow">'+(c.id>1?'<button class="btn" data-go="'+(c.id-1)+'">◀ Глава '+(c.id-1)+'</button>':'<span></span>')+'<button class="btn" data-go="toc">☰ Оглавление</button>'+(c.id<CH.length?'<button class="btn pri" data-go="'+(c.id+1)+'">Глава '+(c.id+1)+' ▶</button>':'<span></span>')+'</div><div class="author">Учебник «Робототехника 3D: от первых механизмов до Arduino» · Автор: <b>Ахриева Малика Ю.</b></div>';
+ h+='<div class="navrow">'+(c.id>1?'<button class="btn" data-go="'+(c.id-1)+'">◀ Глава '+(c.id-1)+'</button>':'<span></span>')+'<button class="btn" data-go="toc">☰ Оглавление</button>'+(c.id<CH.length?'<button class="btn pri" data-go="'+(c.id+1)+'">Глава '+(c.id+1)+' ▶</button>':'<span></span>')+'</div><div class="author">Учебник «Робототехника 3D: от первых механизмов до Arduino» · Автор: <b>Сагидуллина Надежда Юрьевна</b></div>';
  $('#lesson').innerHTML=h;upScore()}
 function upScore(){const p=chProg(cur);const s=$('#score');if(s)s.textContent='Счёт: '+p.ok+' / '+cur.test.length}
 $('#lesson').addEventListener('click',e=>{const o=e.target.closest('.opt');if(o&&!o.disabled){const qd=o.closest('.q'),i=+qd.dataset.q,q=cur.test[i],k=+o.dataset.k;PR.ans[cur.id+'_'+i]=k;save();qd.classList.add('done');qd.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const kk=+b.dataset.k;if(kk===q[2])b.classList.add('ok');else if(kk===k)b.classList.add('bad')});qd.querySelector('.expl').textContent=(k===q[2]?'✅ Верно! ':'❌ Неверно. ')+q[3];upScore();const p=chProg(cur);if(p.qs===cur.test.length)toast('Тест завершён: '+p.ok+' из '+cur.test.length+(p.ok===cur.test.length?' 🏆':''));return}
